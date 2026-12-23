@@ -1,5 +1,5 @@
-// L'aller simple : film noir, 51 s, 60 i/s. Le jaune n'appartient qu'au billet (et aux mots clés).
-const W=1080,H=1920,DUR=51,SK2='#f3f1ec',Li=E.lin,S=E.soft,Q=E.io;
+// L'aller simple : film noir, scènes écrites sur 51 s puis calées sur la voix (TM), 60 i/s. Le jaune n'appartient qu'au billet (et aux mots clés).
+const W=1080,H=1920,DUR=DUREE,SK2='#f3f1ec',Li=E.lin,S=E.soft,Q=E.io;
 const T=(s,x,y,px,f,c,al='center',ls=0)=>{g.font=px+'px '+f;g.textAlign=al;g.textBaseline='alphabetic';g.letterSpacing=ls+'px';g.fillStyle=c;g.fillText(s,x,y);g.letterSpacing='0px'};
 const tw=(s,px,f,ls=0)=>{g.font=px+'px '+f;g.letterSpacing=ls+'px';const r=g.measureText(s).width;g.letterSpacing='0px';return r};
 const grad=(a,b,c,d,s)=>{const q=g.createLinearGradient(a,b,c,d);s.forEach(([o,k])=>q.addColorStop(o,k));return q};
@@ -151,5 +151,6 @@ function slats(t){for(const a of BL){const k=t<a?seg(t,a-.17,a,E.in):1-seg(t,a,a
 const SHAKE=[[14.8,13],[34.7,15],[48.8,8]];
 function film(t){const n=Math.floor(t*12)%612,v=g.createRadialGradient(540,860,480,540,940,1200);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.82)');g.fillStyle=v;g.fillRect(0,0,W,H);for(let i=0;i<7;i++){g.fillStyle=`rgba(255,255,255,${.04+rnd(i+n*.37)*.1})`;g.fillRect(rnd(i*3.1+Math.floor(n/3))*W,rnd(i+n)*500,1.5,400+rnd(i+9+n)*1300)}g.fillStyle=`rgba(255,255,255,${.022*rnd(n+.5)})`;g.fillRect(0,0,W,H);g.save();g.scale(1.5,1.5);const a=rnd(n)*480,b=rnd(n+.3)*480;g.translate(-a,-b);g.fillStyle=grain;for(let i=0;i<2;i++)g.fillRect(a,b,W/1.5,H/1.5);g.restore()}
 const SC=[[0,s1],[4.95,s2],[7.3,s3],[9.45,s4],[13.4,s5],[16.7,s6],[18.25,s7],[24.85,s8],[29.7,s9],[33.4,s10],[35.75,s11],[41.05,s12],[43.85,s12b],[45.1,s13],[47.6,s14]];
-function frame(t){g.setTransform(1,0,0,1,0,0);sh(0);g.globalAlpha=1;g.fillStyle='#050506';g.fillRect(0,0,W,H);let sx=0,sy=0;for(const[a,p]of SHAKE)if(t>=a&&t<a+.4){const d=Math.exp(-(t-a)*12)*p;sx+=Math.sin((t-a)*95)*d;sy+=Math.cos((t-a)*80)*d}
- g.save();g.translate(sx,sy);let f=s1;for(const[a,q]of SC)if(t>=a)f=q;f(t);g.restore();g.globalAlpha=1;sh(0);slats(t);film(t);captions(t)}
+const filmTime=t=>{for(let i=1;i<TM.length;i++)if(t<=TM[i][0]||i===TM.length-1){const a=TM[i-1],b=TM[i];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0])}};
+function frame(real){const t=filmTime(real);g.setTransform(1,0,0,1,0,0);sh(0);g.globalAlpha=1;g.fillStyle='#050506';g.fillRect(0,0,W,H);let sx=0,sy=0;for(const[a,p]of SHAKE)if(t>=a&&t<a+.4){const d=Math.exp(-(t-a)*12)*p;sx+=Math.sin((t-a)*95)*d;sy+=Math.cos((t-a)*80)*d}
+ g.save();g.translate(sx,sy);let f=s1;for(const[a,q]of SC)if(t>=a)f=q;f(t);g.restore();g.globalAlpha=1;sh(0);slats(t);film(real);captions(real)}

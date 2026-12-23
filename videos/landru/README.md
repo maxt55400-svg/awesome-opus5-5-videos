@@ -20,3 +20,8 @@ Pour changer de voix : remplacer `audio/voice_raw.mp3`, refaire la transcription
 - Onze noms du carnet, Dupont / Frémyet, magasin de faïences, 25 février 1922 à Versailles : [Wikipédia](https://fr.wikipedia.org/wiki/Henri_D%C3%A9sir%C3%A9_Landru)
 - Onze victimes = dix femmes et André Cuchet, 17 ans. Aucun corps entier retrouvé, mais des restes d'ossements humains l'ont été.
 - Personnages, décors, billets et page du carnet sont des illustrations, pas des documents d'époque.
+
+## Version en cours (pas encore rendue)
+Voix de Kevan (ElevenLabs) et nouvelle musique, durée prévue 44 s. La vidéo dans `out/` est encore la version précédente de 51 s.
+
+Musique : « Duet Musette », Kevin MacLeod (incompetech.com), licence [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).

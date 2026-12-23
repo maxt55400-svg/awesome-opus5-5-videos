@@ -7,5 +7,5 @@ html,body{margin:0;background:#0b0b0f;height:100%;display:grid;place-items:cente
 <script src="captions.js"></script><script src="lib.js"></script><script src="figures.js"></script><script src="film.js"></script>
 <script>
 window.ready=Promise.all(['Elite','OldS'].map(f=>document.fonts.load('80px '+f,'É'))).then(()=>{init();setup();frame(0)});
-if(!navigator.webdriver)ready.then(()=>{const q=new URLSearchParams(location.search).get('t');if(q!==null)return frame(+q);const t0=performance.now();(function l(n){frame(((n-t0)/1000%51+51)%51);requestAnimationFrame(l)})(t0)});
+if(!navigator.webdriver)ready.then(()=>{const q=new URLSearchParams(location.search).get('t');if(q!==null)return frame(+q);const t0=performance.now();(function l(n){frame(((n-t0)/1000%DUREE+DUREE)%DUREE);requestAnimationFrame(l)})(t0)});
 </script></html>

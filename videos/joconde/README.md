@@ -22,4 +22,4 @@ bash finalise.sh
 
 ## Crédits
 
-Voix : ElevenLabs, « Tristan Grech - Storyteller ». Musique et bruitages : synthétisés dans `audio/mix.py`. Polices : Playfair Display et Inter (licence OFL). Carte : Natural Earth (domaine public).
+Voix : ElevenLabs, « Gaspard - Theatrical and Wry ». Musique et bruitages : synthétisés dans `audio/mix.py`. Polices : Playfair Display et Inter (licence OFL). Carte : Natural Earth (domaine public).

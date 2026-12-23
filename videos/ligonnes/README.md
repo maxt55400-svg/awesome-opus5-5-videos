@@ -1,10 +1,10 @@
 # Le mot : l'affaire Dupont de Ligonnès
 
-Fait divers vertical, 1080 × 1920, 60 i/s, style **film noir**. Le jaune est réservé à la feuille laissée sur la maison et aux mots clés.
+Fait divers vertical de 33,5 s, 1080 × 1920, 60 i/s, style **film noir**. Le jaune est réservé à la feuille laissée sur la maison et aux mots clés.
 
 - Vidéo : `out/ligonnes-le-mot.mp4`
 - Texte de la voix : `audio/script.txt`
-- **Voix actuelle provisoire** (Piper, `fr_FR-tom-medium`), à remplacer par celle de Kevan (ElevenLabs)
+- Voix : « Kevan - Voix Storytelling Cinématique / Documentaire » (ElevenLabs), `audio/voice_raw.mp3`
 
 ## Changer de voix
 Remplacer `audio/voice_raw.mp3`, puis :

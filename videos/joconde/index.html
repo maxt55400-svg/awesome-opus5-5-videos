@@ -1,0 +1,12 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Le vol de la Joconde</title>
+<style>
+@font-face{font-family:Playfair;font-weight:900;src:url(fonts/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:InterX;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#12141C;height:100%;display:grid;place-items:center}canvas{height:100vh;display:block}
+</style><canvas id="c" width="1080" height="1920"></canvas>
+<script src="land.js"></script><script src="captions.js"></script><script src="lib.js"></script><script src="figures.js"></script><script src="film.js"></script>
+<script>
+window.ready=Promise.all([document.fonts.load('900 80px Playfair','É'),document.fonts.load('800 80px InterX','É')]).then(()=>{init();frame(0)});
+// Lecture en direct : ouvrir index.html (sans son). ?t=12.5 pour une image fixe.
+if(!navigator.webdriver)ready.then(()=>{const q=new URLSearchParams(location.search).get('t');if(q!==null)return frame(+q);const t0=performance.now();(function l(n){frame(((n-t0)/1000%30+30)%30);requestAnimationFrame(l)})(t0)});
+</script></html>

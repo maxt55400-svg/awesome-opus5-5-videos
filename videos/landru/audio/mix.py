@@ -129,17 +129,26 @@ for i in range(68):
     u=i*b
     if not(33.3<u<35.7 or 47.4<u<48.2):put('mus',u,tick(i%2),.16 if i%2==0 else .11,-.45)
     if not(33<u<36 or u>=42 or 11.5<u<13) and i%2:put('mus',u,brush(.26),.10,.3)
+# ---- morceau externe facultatif : python3 mix.py [morceau.mp3 début_s sortie.wav]
+import sys
+EXT=len(sys.argv)>2;OUT=sys.argv[3] if len(sys.argv)>3 else f"{H}/mix.wav"
+if EXT:
+    x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-ss",sys.argv[2],"-t","51","-i",sys.argv[1],"-ac","2","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32).reshape(-1,2)[:N].astype(float)
+    x=np.pad(x,((0,N-len(x)),(0,0)))
+    # silence avant « LANDRU », coupure à la chute de la lame, fondu de fin
+    au=np.interp(np.arange(N)/SR,[0,.06,33.25,33.5,34.75,35.5,47.38,47.5,48.0,48.8,50.2,51],[0,1,1,0,0,1,1,0,0,1,1,0])
+    bus['mus']=x*au[:,None]
 # ---- pièce, compression latérale, mix
 ir=np.stack([noise(.9)*np.exp(-T(.9)*7) for _ in(0,1)],1);ir=np.stack([flt(ir[:,c],[250,5200],'band') for c in(0,1)],1);ir/=np.sqrt((ir**2).sum(0))
 def rev(x,w):
     y=np.stack([fftconvolve(x[:,c],ir[:,c]) for c in(0,1)],1);z=y[:N].copy();z[:len(y)-N]+=y[N:];return x+w*z
-mus,fx=rev(bus['mus'],.22),rev(bus['fx'],.14)
+mus,fx=(bus['mus'] if EXT else rev(bus['mus'],.22)),rev(bus['fx'],.14)
 v=wavfile.read(f"{H}/voice.wav")[1].astype(float)/32768;v=flt(v,85,'high')
 e=np.sqrt(np.convolve(v**2,np.ones(2400)/2400,'same'));e/=e.max();n=int(.12*SR);duck=np.convolve(np.clip(e*3.2,0,1),np.hanning(n)/np.hanning(n).sum(),'same')
 v/=np.sqrt((v[e>.1]**2).mean());v*=.13
 mus*=.052/np.sqrt((mus**2).mean());fx*=.75*.052/np.sqrt((bus['fx']**2).mean())
 mix=mus*(1-.62*duck[:,None])+fx*(1-.45*duck[:,None])+v[:,None]
 mix=np.tanh(mix*1.15)/1.15
-wavfile.write(f"{H}/mix.wav",SR,(np.clip(mix/np.abs(mix).max()*.9,-1,1)*32767).astype(np.int16))
+wavfile.write(OUT,SR,(np.clip(mix/np.abs(mix).max()*.9,-1,1)*32767).astype(np.int16))
 for k,x in(('musique',mus),('bruitages',fx),('voix',v[:,None])):print(k,'rms dB',round(20*np.log10(np.sqrt((x**2).mean())),1),'pic',round(np.abs(x).max(),2))
 a=np.abs(v)>0;w=duck>.5;print('écart voix/fond pendant la voix (dB):',round(10*np.log10((v[w]**2).mean()/((mus*(1-.62*duck[:,None])+fx*(1-.45*duck[:,None]))[w]**2).mean()),1))

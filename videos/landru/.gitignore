@@ -1,0 +1,4 @@
+out/muet.mp4
+out/*.part*
+out/*.txt
+audio/mix.wav

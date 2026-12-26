@@ -34,11 +34,16 @@ ks=sorted(T);first={}
 for p,i in enumerate(ai):first.setdefault(i,p)
 for i,w in enumerate(F):w['t']=round(float(np.interp(first[i],ks,[T[k] for k in ks]))+sh,3)
 # un mot ne commence jamais dans un silence : on le pousse à la reprise de la voix
-q=subprocess.run(["ffmpeg","-hide_banner","-nostats","-i",f"{H}/voice_raw.wav","-af","silencedetect=-36dB:d=0.2","-f","null","-"],capture_output=True,text=True).stderr
+q=subprocess.run(["ffmpeg","-hide_banner","-nostats","-i",f"{H}/voice_raw.wav","-af","silencedetect=-36dB:d=0.18","-f","null","-"],capture_output=True,text=True).stderr
 Z=list(zip(*[[float(v)+sh for v in re.findall(rf"silence_{k}: ([0-9.]+)",q)] for k in("start","end")]))
 for w in F:
   for z0,z1 in Z:
-    if z0-.09<=w['t']<z1:w['t']=round(z1,3)
+    if z0-.14<=w['t']<z1:w['t']=round(z1,3)
+# après un point, la phrase suivante attend la fin de la vraie pause
+for p,w in zip(F,F[1:]):
+  if p['w'].endswith('.') and not any(p['t']<z1<=w['t']+.05 for z0,z1 in Z):
+    for z0,z1 in Z:
+      if p['t']<z0<w['t']+.5:w['t']=round(z1,3);break
 F[0]['t']=LEAD
 for p,q in zip(F,F[1:]):q['t']=max(q['t'],round(p['t']+.06,3))
 end=LEAD+len(x)/SR;DUR=round((end+TAIL)*2+.49)/2

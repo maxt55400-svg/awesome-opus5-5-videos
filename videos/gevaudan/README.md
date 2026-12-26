@@ -1,6 +1,6 @@
 # Ne te retourne pas (la Bête du Gévaudan)
 
-Vidéo verticale 1080×1920, 60 i/s, 37 s. Suite de `../ligonnes`, en plus nerveux et plus oppressant.
+Vidéo verticale 1080×1920, 60 i/s, 37,5 s. Suite de `../ligonnes`, en plus nerveux et plus oppressant.
 
 ## Le parti pris
 - Style film noir. Le rouge n'appartient qu'aux yeux de la Bête et aux mots clés.
@@ -19,7 +19,7 @@ python3 audio/mix.py            # bruitages synthétisés + musique + voix
 NODE_PATH=$(npm root -g) node render.js video out/muet.mp4
 bash finalise.sh                # out/gevaudan-ne-te-retourne-pas.mp4
 ```
-Pour une autre voix, remplacer `audio/voice_raw.wav` et relancer : images, sous-titres et sons se recalent sur les mots.
+Pour une autre voix : `python3 audio/serre.py nouvelle_voix.mp3 audio/voice_raw.wav`, puis relancer : images, sous-titres et sons se recalent sur les mots.
 
 ## Les faits
 Source : article « Bête du Gévaudan » de Wikipédia en français, consulté le 26 décembre 2026, qui cite notamment Jean-Marc Moriceau.
@@ -33,7 +33,7 @@ Source : article « Bête du Gévaudan » de Wikipédia en français, consulté 
 - « Elle ignore les moutons » résume le constat que ses attaques visaient les humains. « Un seul coup de feu » suit le récit traditionnel.
 
 ## Crédits
-- Voix de synthèse : Kyutai TTS 1.6B en_fr (CC BY 4.0), timbre 4193_3103 de CML-TTS (CC BY 4.0), version nettoyée par ai-coustics.
+- Voix : « Kevan - Voix Storytelling Cinématique / Documentaire » (ElevenLabs, modèle v4), `audio/voix_kevan.mp3`. Silences resserrés et tempo +6 % par `audio/serre.py`.
 - Musique : « Oppressive Gloom », Kevin MacLeod (incompetech.com), CC BY 4.0.
 - Bruitages : synthétisés par `audio/mix.py`.
 - Polices : Special Elite (Apache 2.0), Old Standard TT (OFL).

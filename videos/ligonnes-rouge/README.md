@@ -1,6 +1,6 @@
 # Le mot, version choc : l'affaire Dupont de Ligonnès
 
-32,2 s, 1080 × 1920, 60 i/s. Refait en noir et rouge avec `../moteur`, monté sur la musique « Signature horreur » (138 bpm).
+31,3 s, 1080 × 1920, 60 i/s. Refait en noir et rouge avec `../moteur`, monté sur la musique « Signature horreur » (138 bpm).
 
 - Premier drop (7 s) : « a disparu ». Reprise (20,9 s) : la caméra de l'hôtel. Coupes espacées : 22 prises de 1,5 s en moyenne. Les effets restent forts.
 - Les victimes sont cinq bougies, jamais des corps.

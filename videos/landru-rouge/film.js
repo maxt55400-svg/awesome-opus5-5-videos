@@ -4,7 +4,7 @@ const X={lui:M('lui'),ar:M('allerretour'),elle:M('elle'),un2:M('un',1)-.12,simpl
  vil:M('village')-.12,voit:M('voit'),arr:M('arriver')-.12,deux:M('deux'),rep:M('repartir')-.14,seul:M('seul'),fam:M('deux',1)-.08,cher:M('cherchent'),disp:M('disparue'),noms:M('deux',2)-.08,diff:M('differents'),pour:M('pour',2),seul2:M('seul',1),avril:M('avril')-.06,d1919:M('1919'),
  rec:M('reconnu'),plein:M('plein')-.1,son:M('son')-.1,nom:M('nom'),landru:M('landru')-.02,carnet:M('dans',1)-.1,tout:M('tout'),note:M('note'),les:M('les')-.08,dispa:M('disparues'),bil:M('billets')-.12,train:M('train'),onze:M('onze')-.05,vic:M('victimes'),auc:M('aucun')-.06,corps:M('corps'),
  auc2:M('aucun',1)-.06,aveu:M('aveu'),en:M('en',2)-.08,d22:M('1922'),est:M('est',1),guil:M('guillotine'),cette:M('cette')-.06,fois:M('fois'),aller:M('laller')-.1,simple2:M('simple',1),pourlui:M('pour',3),lui3:M('lui',2)};
-const LAME=40,F=(t,a,b,fa,fb)=>lerp(fa,fb,clamp((t-a)/(b-a))); // temps réel -> temps du décor d'origine
+const LAME=38.4,F=(t,a,b,fa,fb)=>lerp(fa,fb,clamp((t-a)/(b-a))); // temps réel -> temps du décor d'origine
 for(const s of['PARIS, 1915','GAMBAIS','AVRIL 1919','10 FEMMES, 1 JEUNE HOMME','25 FÉVRIER 1922','M. DUPONT','M. FRÉMYET'])SANS.add(s);
 // ---------- dessins nouveaux
 // le visage dans le noir : seuls les yeux et une bande de lumière

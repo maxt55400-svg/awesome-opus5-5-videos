@@ -1,10 +1,10 @@
 # Ne te retourne pas (la Bête du Gévaudan)
 
-Vidéo verticale 1080×1920, 60 i/s, 40,7 s, montée sur la musique « La meute » (168 bpm). Suite de `../ligonnes`, en plus nerveux et plus oppressant.
+Vidéo verticale 1080×1920, 60 i/s, 39,3 s, montée sur la musique « La meute » (168 bpm). Suite de `../ligonnes`, en plus nerveux et plus oppressant.
 
 ## Le parti pris
 - Style film noir. Le rouge n'appartient qu'aux yeux de la Bête et aux mots clés.
-- La musique commande le montage. Hurlement du morceau : la Bête hurle. Premier drop (4,3 s) : « les enfants ». Arrêt de la musique (21,4 s) : le trophée est figé, mais son ombre hurle. Second drop (25,7 s) : « ça recommence ». Coup final (40 s) : le bond.
+- La musique commande le montage. Hurlement du morceau : la Bête hurle. Premier drop (4,3 s) : « les enfants ». Arrêt de la musique (21,4 s) : « c'est fini », mais l'ombre du trophée hurle. Second drop (24,3 s) : « ça recommence ». Coup final (38,6 s) : le bond.
 - Chaque coup du morceau donne une légère pulsation au cadre, et le cœur bat sur les temps. Tout s'arrête net au coup de feu : trois battements, puis la ligne plate.
 - La Bête court en vrai galop : quatre appuis décalés, dos qui se plie et se détend, articulations limitées, phase suspendue. Trois foulées pour quatre temps, et les pas entendus sont ceux de l'image (`bete.js`, `galop`).
 - Coupes espacées, des plans de 2 s en moyenne, mais des effets toujours forts : griffes, filé, zoom, éclair, négatif, secousse.

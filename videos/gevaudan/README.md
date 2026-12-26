@@ -7,7 +7,7 @@ Vidéo verticale 1080×1920, 60 i/s, 42,1 s, montée sur la musique « La meute 
 - La musique commande le montage. Hurlement du morceau : la Bête hurle. Premier drop (5,7 s) : « les enfants ». Arrêt de la musique (22,9 s) : le trophée est figé, mais son ombre hurle. Second drop (27,1 s) : « ça recommence ». Coup final (41,4 s) : le bond.
 - Chaque coup du morceau donne une légère pulsation au cadre, et le cœur bat sur les temps. Tout s'arrête net au coup de feu : trois battements, puis la ligne plate.
 - La Bête court en vrai galop : quatre appuis décalés, dos qui se plie et se détend, articulations limitées, phase suspendue. Trois foulées pour quatre temps, et les pas entendus sont ceux de l'image (`bete.js`, `galop`).
-- Rythme lisible : des plans de 2 s en moyenne, au moins 1 s entre deux impacts, aucun flash en négatif, peu de secousses.
+- Coupes espacées, des plans de 2 s en moyenne, mais des effets toujours forts : griffes, filé, zoom, éclair, négatif, secousse.
 - Des yeux apparaissent un instant au bord du cadre.
 - Image nette : ni grain, ni rayures, ni poussière.
 - Pas de sang, pas de corps : les disparus deviennent des croix.

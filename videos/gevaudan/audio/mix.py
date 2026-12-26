@@ -144,9 +144,8 @@ F(X.fini-.02,thump(70,.4,1),1.5);F(X.fini-.02,knock(160,.25),.9)
 F(X.non,boom(2,1.8,36),1.5);F(X.non,growl(1.3,44),1.3);
 F(REPRISE-.02,boom(1.8),1.3);F(REPRISE-.02,claw(),1.1);F(REPRISE,growl(1.2,74),1.0)
 F(ARRET,boom(1.6,1.6,34),1.2);F(ARRET+2*B,growl(1.1,40),.7);F(X.non-1.2,riser(1.15),.6)
-D=(X.plus-X.trois-.1)/4
-F(X.trois,boom(1.3,.7,44),.9)
-for i in range(4):F(X.trois+i*D,metal(180+40*i,.5),.35);F(X.trois+i*D,knock(200,.14),.5)
+D=B
+for i in range(4):F(X.trois+i*D,boom(1.3,.7,44+4*i),.9);F(X.trois+i*D,metal(180+40*i,.6),.35)
 F(X.trois,claw(),1)
 for i in range(11):F(X.plus+i*.03,knock(170+i*20,.12),.45,-.6+.12*i)
 F(X.qv,boom(1.5),1.0);F(X.morts,boom(1.9,1.6,36),1.25);

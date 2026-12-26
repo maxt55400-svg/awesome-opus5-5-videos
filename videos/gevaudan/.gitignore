@@ -2,3 +2,6 @@ out/muet.mp4
 out/*.part*
 out/*.txt
 audio/mix.wav
+audio/musique_calee.wav
+audio/*_suite.*
+audio/la-meute.mp3

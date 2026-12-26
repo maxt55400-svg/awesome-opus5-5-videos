@@ -89,38 +89,42 @@ def shot():
     for k,a in((.28,.35),(.55,.22),(.95,.13)):n=int(k*SR);x[n:]+=a*flt(noise(d),[90,1500],'band')[:len(x)-n]*np.exp(-t[:len(x)-n]*7)
     return env(np.tanh(x*1.2),.0005,.5)
 def heart():return thump(48,.3,.25)*1.0
-SH=X.feu
-# ---- le cœur : 80 -> 150 battements par minute, arrêt net au coup de feu, reprise (même loi que l'image)
-tt=np.arange(0,DUR,1/2000);a0,b0=80/60,150/60;ph=np.where(tt<SH,a0*tt+(b0-a0)*tt*tt/(2*SH),np.where(tt>X.al,(tt-X.al)*1.5,-1))
-for lo,hi in((0,SH),(X.al,DUR-.15)):
-    k=(tt>=lo)&(tt<hi);p=ph[k];u=tt[k]
-    for n in range(int(p[0]),int(p[-1])+1):
-        for q,gg in((0,1),(.27,.62)):
-            i=np.searchsorted(p,n+q)
-            if i<len(u):F(u[i],heart(),gg*(.75+.4*u[i]/SH if u[i]<SH else 1.05))
-# ---- la nappe : quarts de ton graves qui montent jusqu'au coup de feu
-d=SH-.05;t=T(d);dr=sum(np.sin(2*np.pi*np.cumsum(f*(1+.35*(t/d)**2))/SR+i) for i,f in enumerate((41.2,43.1,61.7,63.9)))/4;F(0,env(dr*(.45+.55*t/d),.6,.01),.42)
-d=SH-X.trois;F(X.trois,env(trem([74,75,80,81],d)*np.linspace(.15,1,int(d*SR))[:int(d*SR)],.05,.004),.20)
+SH=X.feu;B=TP['B'];ARRET,REPRISE,SAUT=64*B,76*B,116*B
+# ---- le cœur : sur les temps, seulement quand la musique se retient
+def coeur(a,b,g):
+    u=a
+    while u<b-.05:F(u,heart(),g);F(u+.27*2*B,heart(),g*.62);u+=2*B
+coeur(0,X.ign-.1,.8);coeur(ARRET+2*B,X.non-.1,1.15);coeur(98*B,X.corps,.9)
+for k,h in((.52,1.3),(.52+1.5*B,1.05),(.52+3.4*B,.7)):F(SH+k,heart(),h)  # trois battements, puis plus rien
+F(X.sil+.5,riser(X.loups-X.sil-.5),.6)
+# ---- le galop : quatre appuis par foulée, comme les pattes à l'image (trois foulées pour quatre temps)
+def galop(a,b,g):
+    n=int(a*.75/B)
+    while n*B/.75<b:
+        for k,h in((0,1),(.09,.8),(.45,.9),(.565,1)):
+            u=(n+k)*B/.75
+            if a<=u<b:F(u,grav(),.75*g*h,-.15+.1*k);F(u,thump(62,.16,.6),.55*g*h)
+        n+=1
+galop(X.ign,X.veut,1);galop(X.loup,X.ab,1);galop(REPRISE,X.plus,.9)
 # ---- le début : souffle dans la nuque
-F(0,boom(1),.8);F(0,growl(X.ign+.05,46),.55);F(X.pas-.1,riser(X.ign-X.pas+.1),.7)
+F(0,boom(1),.8);F(0,growl(X.ign+.05,46),.55);F(X.ign-.45,riser(.45),.6)
 F(X.ign,claw(),1.2);F(X.ign,boom(),.9)
-for i in range(12):F(X.ign+.05+i*.085,grav(),.55,-.8+i*.14)
 F(M('moutons'),growl(.6,70),.5)
-F(X.veut-.15,whoosh(.32,300,3500,.5),.9);F(X.enf-.42,reverse(.42),.7);F(X.enf-.02,boom(1.5),1.1);F(X.enf-.02,growl(.9,62),1.0);F(X.enf-.02,stab([75,76,81]),.35)
+F(X.veut-.15,whoosh(.32,300,3500,.5),.9);F(X.enf-.42,reverse(.42),.7);F(X.enf-.02,boom(1.5),1.1);F(X.enf-.02,growl(.9,62),1.0);
 # ---- Gévaudan : la foudre
 for u,g in((X.gev,1),(X.an,1.25)):F(u,boom(1.4),g);F(u,flt(noise(1.6),[60,2600],'band')*np.exp(-T(1.6)*2.6)*(.6+.4*np.sin(2*np.pi*11*T(1.6))),.55*g);F(u,flt(noise(.2),3000,'high')*np.exp(-T(.2)*40),.5)
 d=X.je-X.gev;F(X.gev,env(flt(noise(d),[1500,8000],'band'),.1,.2),.09)
-E1=X.an+.74;F(E1,boom(1.5,1.4,40),1.1);F(E1,flt(noise(.2),3000,'high')*np.exp(-T(.2)*40),.5);F(E1+.08,growl(.7,60),1.1)
+E1=X.an+2*B;F(E1,boom(1.5,1.4,40),1.1);F(E1,flt(noise(.2),3000,'high')*np.exp(-T(.2)*40),.5);F(E1+.08,growl(.7,60),1.1)
 # ---- Jeanne
 F(X.je-.12,whoosh(.3,300,3000,.5),.8);d=X.puis-X.je;F(X.je,env(flt(noise(d),[250,900],'band')*(.6+.4*np.sin(2*np.pi*.6*T(d))),.2,.2),.18)
 for i in range(3):F(X.je+.3+i*.55,metal(1480+i*60,.5),.10,.4)
 F(M('quatorze'),boom(1,.8),.6);F(X.garde-.1,whoosh(.25,400,5000,.6),.8);F(X.garde+.1,breath(.7),.6,.3);F(X.garde+.55,breath(.55),.75,.2);F(M('troupeau'),growl(.6,58),.55,.2)
-F(X.ne2-.05,riser(max(.3,X.jam-X.ne2+.03)),1.0);F(X.jam-.02,boom(1.7),1.25);F(X.jam-.02,claw(),.8);F(X.jam+.4,knock(260,.2),.8);F(X.jam+.12,trem([88,89],1.0),.10)
+F(X.ne2-.05,riser(max(.3,X.jam-X.ne2+.03)),1.0);F(X.jam-.02,boom(1.7),1.25);F(X.jam-.02,claw(),.8);F(X.jam+.4,knock(260,.2),.8);
 # ---- une, dix, cinquante
 for u,g,n in((X.au,.9,1),(X.dix,1.1,4),(X.cinq,1.4,9)):
     F(u-.24,riser(.24),.6);F(u,claw(),1.2);F(u,boom(1.5),g)
     for i in range(n):F(u+.03+i*.028,knock(150+i*22,.14),.5,R.uniform(-.7,.7))
-F(X.puis,claw(),1.0);F(X.cinq,stab([71,72,77,78],.9),.4)
+F(X.puis,claw(),1.0);
 # ---- volets, portes, planches
 for u in(X.des,X.des+.55*(X.ent-X.des),X.ent):F(u+.12,thump(85,.35,1),1.2);F(u+.12,knock(230,.2),1.0);F(u,creak(.14),.5)
 for i in range(3):F(X.barr+.08+i*.14,knock(330-i*40,.16),1.2,(-1)**i*.4);F(X.barr+.08+i*.14,thump(100,.22,1),1.0)
@@ -132,24 +136,22 @@ while u<X.loup:F(u,thump(78,.2,.9),.8);F(u+.02,grav(),.5);u+=.196
 for i in range(3):F(M('chasseurs')+i*.10,metal(720,.12),.25,(-1)**i*.5)
 # ---- le loup
 F(X.loup-.12,whoosh(.26,400,5000,.6),.8);u=X.loup
-while u<X.ab-.05:F(u,grav(),.7,-.3);F(u+.1,grav(),.5,-.1);u+=.22
 F(X.loup,growl(max(.4,X.ab-X.loup),66),.7)
 for i,g in((0,.8),(.09,.5),(.16,.6)):F(X.ab+i,shot()[:int(.9*SR)]*np.linspace(1,0,int(.9*SR)),g,(-.5,.5,.2)[int(i*12)%3])
 F(X.emp-.1,whoosh(.25,300,3000,.5),.7)
 for i in range(9):F(X.emp+.08+i*.05,flt(noise(.045),[2500,8000],'band')*np.hanning(int(.045*SR)),.45,-.4+i*.1)
-F(X.exh,brass([48,55,60],1.0),.35);F(X.ver,brass([50,57,62],.9),.35);F(X.fini-.02,thump(70,.4,1),1.5);F(X.fini-.02,knock(160,.25),.9)
+F(X.fini-.02,thump(70,.4,1),1.5);F(X.fini-.02,knock(160,.25),.9)
 # ---- silence, puis NON
-F(X.non-.05,env(np.sin(2*np.pi*4100*T(.8)),.02,.3),.02);F(X.non,boom(2,1.8,36),1.5);F(X.non,growl(1.3,44),1.3);F(X.non,stab([63,64,69,70],1.0),.45)
+F(X.non,boom(2,1.8,36),1.5);F(X.non,growl(1.3,44),1.3);
 n=0;u=X.deux
-while u<X.rec-.1:F(u,claw(.25) if n%2 else thump(60,.3,1),.7);u+=.36;n+=1
-F(X.rec-.5,riser(.46),.8);F(X.rec-.05,boom(1.6),1.2);F(X.rec-.05,growl(1.0,74),1.1)
-u=X.rec
-while u<X.trois:F(u,grav(),.6);F(u+.08,thump(70,.15,1),.5);u+=.172
-D=(X.plus-X.trois)/4
+while u<REPRISE-.1:F(u,claw(.25) if n%2 else thump(60,.3,1),.7);u+=B;n+=1
+F(REPRISE-.02,boom(1.8),1.3);F(REPRISE-.02,claw(),1.1);F(REPRISE,growl(1.2,74),1.0)
+F(ARRET,boom(1.6,1.6,34),1.2);F(ARRET+2*B,growl(1.1,40),.7);F(X.non-1.2,riser(1.15),.6)
+D=B
 for i in range(4):F(X.trois+i*D,boom(1.3,.7,44+4*i),.9);F(X.trois+i*D,metal(180+40*i,.6),.35)
 F(X.trois,claw(),1)
 for i in range(11):F(X.plus+i*.03,knock(170+i*20,.12),.45,-.6+.12*i)
-F(X.qv,boom(1.5),1.0);F(X.morts,boom(1.9,1.6,36),1.25);F(X.morts,stab([62,63,68],.8),.3)
+F(X.qv,boom(1.5),1.0);F(X.morts,boom(1.9,1.6,36),1.25);
 # ---- l'affût
 F(X.pay-.12,whoosh(.26,400,5000,.6),.8);F(X.pay+.2,breath(.6),.5,-.4);F(M('lattend'),growl(.8,48),.55,.5);F(X.bois-.1,breath(.5,0),.6);F(X.seul-.05,metal(900,.18),.7,-.2);F(X.seul+.02,knock(700,.06),.8,-.2);F(SH-.62 if SH-.62>X.bois else X.bois,riser(.6),1.1)
 F(SH,shot(),2.6)
@@ -160,15 +162,9 @@ F(X.corps-.1,whoosh(.26,300,2600,.5),.7);d=max(.5,X.bete-X.corps);F(X.corps+.05,
 # ---- derrière toi
 F(X.al-.1,whoosh(.3,300,2600,.5),.7);F(X.al,env(flt(noise(DUR-X.al),[120,420],'band'),.3,.05),.3);F(M('soir'),creak(.5),.35,.6);F(M('soir'),boom(1.4,.9,46),1.2);F(M('soir'),knock(140,.3),1.4)
 for r in range(3):F(X.gr-.1+r*.2,scratch(.22),1.3,.75)
-F(X.gr+.62,scratch(.3),.9,.8);F(X.der,creak(min(1.0,DUR-X.der-.3)),.8,.7);F(X.der,growl(DUR-X.der-.52,42),1.0,.3);F(X.toi,riser(DUR-X.toi-.05),1.1);F(DUR-.55,growl(.5,78,.3),2.2);F(DUR-.52,boom(1.6,.47,40),1.1);F(DUR-.40,stab([74,75,80,81],.35),.55)
-# ---- musique : « Oppressive Gloom », Kevin MacLeod (CC BY 4.0). Autre morceau : python3 mix.py morceau.mp3 début_s
-import sys
-TR=sys.argv[1] if len(sys.argv)>1 else f"{H}/musique.mp3";SS=sys.argv[2] if len(sys.argv)>2 else "0"
-x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-ss",SS,"-t",str(N/SR),"-i",TR,"-ac","2","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32).reshape(-1,2)[:N].astype(float)
-x=np.pad(x,((0,N-len(x)),(0,0)))
-# le morceau se tait : avant « enfants », de « c'est fini » à NON, du coup de feu à « des loups »
-P=[(0,.8),(X.enf-.3,1),(X.enf-.25,.15),(X.enf,1),(X.jam-.2,1),(X.jam-.15,.1),(X.jam,1),(X.fini-.05,1),(X.fini,0),(X.non-.01,0),(X.non,1.15),(X.seul-.05,1.15),(X.seul,.35),(SH-.01,.35),(SH,0),(X.loups,0),(X.corps,.8),(X.disp,1),(X.al,1),(X.gr-.1,.7),(DUR-.2,1),(DUR-.01,.0)]
-bus['mus']=x*np.interp(np.arange(N)/SR,[p[0] for p in P],[p[1] for p in P])[:,None]
+F(X.gr+.62,scratch(.3),.9,.8);F(X.der,creak(min(1.0,DUR-X.der-.3)),.8,.7);F(X.der,growl(SAUT-X.der,42),1.0,.3);F(X.der+.1,riser(SAUT-X.der-.1),1.1);F(SAUT-.02,growl(.68,78,.3),2.4);F(SAUT-.02,boom(1.9,.7,36),1.4);F(SAUT,claw(),1.0)
+# ---- musique : le morceau de l'utilisateur, déjà coupé et calé par moteur/caler_musique.py
+bus['mus']=wavfile.read(f"{H}/musique_calee.wav")[1][:N].astype(float)/32768
 # ---- pièce, compression latérale, mix
 ir=np.stack([noise(.9)*np.exp(-T(.9)*7) for _ in(0,1)],1);ir=np.stack([flt(ir[:,c],[250,5200],'band') for c in(0,1)],1);ir/=np.sqrt((ir**2).sum(0))
 def rev(x,w):
@@ -177,9 +173,9 @@ mus,fx=bus['mus'],rev(bus['fx'],.14)
 v=wavfile.read(f"{H}/voice.wav")[1].astype(float)/32768;v=flt(v,85,'high')
 e=np.sqrt(np.convolve(v**2,np.ones(2400)/2400,'same'));e/=e.max();n=int(.12*SR);duck=np.convolve(np.clip(e*3.2,0,1),np.hanning(n)/np.hanning(n).sum(),'same')
 v/=np.sqrt((v[e>.1]**2).mean());v*=.13
-mus*=.052/np.sqrt((mus**2).mean());fx*=1.05*.052/np.sqrt((bus['fx']**2).mean())
-mix=mus*(1-.62*duck[:,None])+fx*(1-.45*duck[:,None])+v[:,None]
+mus*=.074/np.sqrt((mus**2).mean());fx*=.040/np.sqrt((bus['fx']**2).mean())
+mix=mus*(1-.60*duck[:,None])+fx*(1-.45*duck[:,None])+v[:,None]
 mix=np.tanh(mix*1.15)/1.15
 wavfile.write(f"{H}/mix.wav",SR,(np.clip(mix/np.abs(mix).max()*.9,-1,1)*32767).astype(np.int16))
 for k,x in(('musique',mus),('bruitages',fx),('voix',v[:,None])):print(k,'rms dB',round(20*np.log10(np.sqrt((x**2).mean())),1),'pic',round(np.abs(x).max(),2))
-a=np.abs(v)>0;w=duck>.5;print('écart voix/fond pendant la voix (dB):',round(10*np.log10((v[w]**2).mean()/((mus*(1-.62*duck[:,None])+fx*(1-.45*duck[:,None]))[w]**2).mean()),1))
+a=np.abs(v)>0;w=duck>.5;print('écart voix/fond pendant la voix (dB):',round(10*np.log10((v[w]**2).mean()/((mus*(1-.60*duck[:,None])+fx*(1-.45*duck[:,None]))[w]**2).mean()),1))

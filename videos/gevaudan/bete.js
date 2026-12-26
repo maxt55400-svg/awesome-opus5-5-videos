@@ -3,20 +3,46 @@
 function fuseau(x0,y0,r0,x1,y1,r1,c){const a=Math.atan2(y1-y0,x1-x0)+Math.PI/2,p=Math.cos(a),q=Math.sin(a);poly([[x0+p*r0,y0+q*r0],[x1+p*r1,y1+q*r1],[x1-p*r1,y1-q*r1],[x0-p*r0,y0-q*r0]],c);ell(x0,y0,r0,r0,c);ell(x1,y1,r1,r1,c)}
 function leg(hx,hy,fx,fy,L1,L2,w,c,dir=1){const dx=fx-hx,dy=fy-hy,d=Math.min(Math.hypot(dx,dy),L1+L2-1),a=Math.atan2(dy,dx),k=Math.acos(clamp((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1)),kx=hx+Math.cos(a-k*dir)*L1,ky=hy+Math.sin(a-k*dir)*L1,ex=hx+Math.cos(a)*d,ey=hy+Math.sin(a)*d;fuseau(hx,hy,w*.62,kx,ky,w*.3,c);fuseau(kx,ky,w*.3,ex,ey,w*.2,c);return[ex,ey]}
 function lisse(P,n=9){const o=[],N=P.length;for(let i=0;i<N;i++){const[a,b,c,d]=[P[(i+N-1)%N],P[i],P[(i+1)%N],P[(i+2)%N]];for(let j=0;j<n;j++){const u=j/n,f=k=>.5*(2*b[k]+(c[k]-a[k])*u+(2*a[k]-5*b[k]+4*c[k]-d[k])*u*u+(3*b[k]-a[k]-3*c[k]+d[k])*u*u*u);o.push([f(0),f(1),b[2]*(1-u)+c[2]*u])}}return o}
-function fourrure(P,c,t=0,vx=-1){poly(P,c);const N=P.length;for(let i=0;i<N;i++){const p=P[i],q=P[(i+2)%N],l=p[2]*(.65+rnd(i)*.6);if(l<3)continue;const dx=q[0]-p[0],dy=q[1]-p[1],m=Math.hypot(dx,dy)||1,nx=dy/m,ny=-dx/m,mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;poly([[p[0]-nx*14,p[1]-ny*14],[mx+nx*l+vx*l*.75,my+ny*l+Math.sin(t*9+i)*3],[q[0]-nx*14,q[1]-ny*14]],c)}}
+function fourrure(P,c,t=0,vx=-1){poly(P,c);g.lineWidth=5;g.lineJoin='round';g.strokeStyle=c;g.stroke();const N=P.length;for(let i=0;i<N;i++){const p=P[i],q=P[(i+2)%N],l=p[2]*(.65+rnd(i)*.6);if(l<3)continue;const dx=q[0]-p[0],dy=q[1]-p[1],m=Math.hypot(dx,dy)||1,nx=dy/m,ny=-dx/m,mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;poly([[p[0]-nx*14,p[1]-ny*14],[mx+nx*l+vx*l*.75,my+ny*l+Math.sin(t*9+i)*3],[q[0]-nx*14,q[1]-ny*14]],c)}}
 const lueur=(x,y,r,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,28,30,${a})`);q.addColorStop(.3,`rgba(225,8,14,${a*.35})`);q.addColorStop(1,'rgba(200,0,8,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)};
 // deux yeux. op : ouverture 0..1, d : demi-écart
 function yeux(x,y,s,op=1,o={}){if(op<=.01||s<=0)return;const d=o.d||120,A=g.globalAlpha;at(x,y,s,o.r||0,()=>{for(const k of[-1,1])lueur(k*d,0,260,.55*op);for(const k of[-1,1])at(k*d,0,[k,1],.2,()=>{const p=new Path2D(`M-74 ${-8*op}C-40 ${-52*op} 30 ${-50*op} 82 ${-34*op}C62 ${30*op} -20 ${44*op} -74 ${-8*op}Z`);const q=g.createRadialGradient(6,-4,4,6,-4,80);q.addColorStop(0,'#ffc9bd');q.addColorStop(.35,VIF);q.addColorStop(1,'#7d0208');g.fillStyle=q;g.fill(p);g.save();g.clip(p);ell(8+(o.look||0)*k,-4,o.pup||9,46,NIGHT);ell(22+(o.look||0)*k,-20,6,8,'#fff');g.restore()})});g.globalAlpha=A}
 // de profil, vers la droite. origine = sol sous le ventre, ~1000 de long
 const CORPS=lisse([[-335,-318,16],[-285,-366,16],[-150,-352,22],[0,-366,34],[140,-424,56],[235,-478,62],[320,-500,40],[392,-420,14],[372,-318,44],[318,-222,46],[215,-186,34],[60,-204,24],[-110,-250,16],[-225,-236,12],[-318,-196,14],[-372,-262,16]]);
-function bete(t,o={}){const c=o.c||'#060608',ph=(o.phase??t*2.2)*TAU,run=o.run??1,b=run*Math.sin(ph)*22,J=o.jaw??.4;g.save();g.scale(o.face||1,1);g.translate(0,b);g.rotate(run*Math.sin(ph+.8)*.045);
+// ---------- le galop : un vrai galop de loup (postérieur, postérieur, vol étiré, antérieur, antérieur, vol groupé)
+// clés d'une foulée : [phase, x, y du bout de patte par rapport à l'articulation, angle du canon]. Appui au sol = y 0
+const PAS_AR=[[0,205,0,.62],[.07,95,0,.30],[.14,-30,0,-.05],[.21,-150,0,-.55],[.27,-235,-6,-1.05],[.36,-275,-84,-1.45],[.46,-205,-118,-1.30],[.57,-85,-104,-.85],[.69,60,-106,-.25],[.81,180,-100,.40],[.92,232,-46,.75]];
+const PAS_AV=[[0,175,0,-.30],[.07,80,0,-.12],[.14,-35,0,.12],[.21,-140,0,.48],[.27,-205,-10,.95],[.37,-205,-105,1.75],[.48,-120,-160,2.15],[.60,10,-168,1.75],[.72,135,-160,.75],[.83,215,-128,-.15],[.93,218,-52,-.38]];
+function cle(K,u){u=((u%1)+1)%1;const N=K.length;let i=N-1;for(let j=0;j<N;j++)if(u>=K[j][0])i=j;const p=j=>{const q=((j%N)+N)%N,w=Math.floor(j/N);return[K[q][0]+w,...K[q].slice(1)]},[a,b,c,d]=[p(i-1),p(i),p(i+1),p(i+2)],h=c[0]-b[0],k=(u-b[0])/h,H=[2*k**3-3*k*k+1,k**3-2*k*k+k,-2*k**3+3*k*k,k**3-k*k];
+ return[1,2,3].map(n=>H[0]*b[n]+H[1]*h*(c[n]-a[n])/(c[0]-a[0])+H[2]*c[n]+H[3]*h*(d[n]-b[n])/(d[0]-b[0]))}
+// deux os entre A et B ; sens : côté du pli
+function pli(ax,ay,bx,by,L1,L2,s){const dx=bx-ax,dy=by-ay,D=Math.hypot(dx,dy),d=clamp(D,Math.abs(L1-L2)+2,L1+L2-2),a=Math.atan2(dy,dx),k=Math.acos(clamp((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1));const p=a-k*s,lim=s>0?clamp(p,.12,2.2):clamp(p,.75,3.02),kx=ax+Math.cos(lim)*L1,ky=ay+Math.sin(lim)*L1,ex=ax+Math.cos(a)*d,ey=ay+Math.sin(a)*d;if(lim===p)return[kx,ky,ex,ey];const h=Math.atan2(ey-ky,ex-kx);return[kx,ky,kx+Math.cos(h)*L2,ky+Math.sin(h)*L2]}
+function patte(x,y,A,arriere,c,sol,gr=1){const[dx,dy,an]=A,L=arriere?[128,142,104]:[122,150,72],px=x+dx,py=Math.min(sol+dy,sol),hx=px-Math.sin(an)*L[2]*(arriere?1:-1)*(arriere?1:1),hy=py-Math.cos(an)*L[2];
+ const[kx,ky,ex,ey]=pli(x,y,hx,hy,L[0],L[1],arriere?1:-1),ox=ex-hx,oy=ey-hy,X=px+ox,Y=py+oy;
+ fuseau(x,y,(arriere?66:50)*gr,kx,ky,(arriere?31:25)*gr,c);fuseau(kx,ky,(arriere?31:25)*gr,ex,ey,(arriere?14:14)*gr,c);fuseau(ex,ey,14*gr,X,Y-9,10*gr,c);
+ const r=dy<-12?clamp((arriere?-an:an)*.8,-.35,1.35)*clamp((-dy-12)/40):0;at(X,Y,gr,r,()=>path('M-15-20L12-20C30-18 44-8 46 0L-16 0Z',c))}
+const BASE=[[-345,-330,11],[-290,-378,11],[-150,-374,15],[0,-374,22],[140,-404,36],[235,-436,40],[325,-452,28],[398,-398,12],[378,-318,28],[315,-236,30],[215,-206,22],[60,-228,15],[-110,-270,9],[-215,-262,8],[-310,-226,9],[-372,-278,11]];
+function galop(t,o){const c=o.c||'#060608',U=((o.phase%1)+1)%1,J=o.jaw??.4,cs=(p)=>Math.cos((U-p)*TAU);
+ const flex=cs(.93),vol=-13*Math.cos((U-.375)*2*TAU)-10,tang=.050*Math.sin((U-.02)*TAU); // dos plié / étendu, vol, tangage
+ g.save();g.scale(o.face||1,1);
+ // déformation : le bassin bascule sous le ventre, le dos s'arrondit, le corps se raccourcit
+ const D=(x,y)=>{const s=clamp((x+335)/690),w=E.soft(clamp(1-s*1.9)),a=-.25*flex*w,cx=-190,cy=-320;let X=x-cx,Y=y-cy;[X,Y]=[X*Math.cos(a)-Y*Math.sin(a),X*Math.sin(a)+Y*Math.cos(a)];X+=cx+w*(46*flex);Y+=cy-26*flex*Math.sin(Math.PI*s)*(y<-280?1:.75);X+=(1-w)*(-10*flex);const q=tang;return[X*Math.cos(q)-Y*Math.sin(q),X*Math.sin(q)+Y*Math.cos(q)+vol+2]};
+ const ha=D(-270,-268),ep=D(262,-262),sp=[-.02,.09,.45,.565];
+ // côté lointain : un peu plus clair que le corps si demandé
+ const c2=o.c2||c;patte(ep[0]-22,ep[1]-4,cle(PAS_AV,U-sp[3]),0,c2,0,.92);patte(ha[0]+16,ha[1]-4,cle(PAS_AR,U-sp[1]),1,c2,0,.92);
+ const q0=D(-318,-338),fo=t*0+U*TAU,qy=k=>Math.sin(fo-k*1.5)*44*k;fourrure(lisse([[q0[0]+46,q0[1]-14,8],[q0[0]-80,q0[1]+2+qy(.5),14],[q0[0]-190,q0[1]+20+qy(.9),20],[q0[0]-300,q0[1]+52+qy(1.3),14],[q0[0]-200,q0[1]+62+qy(.9),18],[q0[0]-90,q0[1]+46+qy(.5),14],[q0[0]+36,q0[1]+56,8]],6),c,t);
+ fourrure(lisse(BASE.map(([x,y,r])=>[...D(x,y),r])),c,t,-1.35);
+ patte(ha[0],ha[1],cle(PAS_AR,U-sp[0]),1,c,0);patte(ep[0],ep[1],cle(PAS_AV,U-sp[2]),0,c,0);
+ const T0=D(368,-418);at(T0[0]+10,T0[1]-8-vol*.5,1.06,.10+.05*cs(.55)+(o.head||0),()=>tete(o,c,J,1));g.restore()}
+function tete(o,c,J,vite){at(0,24,1,J*.7,()=>{path('M-54-20L128 2C146 6 146 22 128 24L30 48L-54 46Z',c);for(let i=0;i<5;i++)path(`M${46+i*17} 4L${55+i*17} ${-18-(i===4?18:0)}L${64+i*17} 6Z`,SK2)});
+  path('M-96-10C-92-74-34-104 26-92C58-86 72-66 92-58L160-46C186-40 190-10 168-2L72 20C44 36 4 60-44 62C-90 52-100 24-96-10Z',c);if(vite){path('M-72-40L-150-98L-20-88Z',c);path('M-36-70L-104-128L30-84Z',c)}else{path('M-66-66L-92-172L-6-92Z',c);path('M-16-86L0-176L48-82Z',c)};for(let i=0;i<6;i++)path(`M${70+i*17} ${13-i*2}L${79+i*17} ${38-i*2+(i===4?24:0)}L${88+i*17} ${11-i*2}Z`,SK2);for(let i=0;i<5;i++)path(`M${-70+i*20} 40L${-104+i*16} ${96-i*3}L${-40+i*20} 46Z`,c);
+  if(o.eye!==0){const E1=o.eyeC||VIF;if(!o.eyeC)lueur(44,-46,120,.7);path('M22-46C36-64 58-60 72-42C56-34 36-34 22-46Z',E1);ell(49,-48,4,9,NIGHT)}}
+function bete(t,o={}){if((o.run??1)>0)return galop(t,{...o,phase:o.phase??t*2.1});const c=o.c||'#060608',ph=(o.phase??t*2.2)*TAU,run=o.run??1,b=run*Math.sin(ph)*22,J=o.jaw??.4;g.save();g.scale(o.face||1,1);g.translate(0,b);g.rotate(run*Math.sin(ph+.8)*.045);
  const F=[[270,-255,.1,1],[-275,-265,2.6,-1],[215,-255,.75,1],[-315,-265,3.2,-1]];
  for(const[hx,hy,k,s]of F){const p=ph+k,fx=run?hx+Math.cos(p)*185:hx+(s>0?14:-26)-(k>.5&&k<3?34:0),fy=run?-14-Math.max(0,Math.sin(p))*110-b:-10-b,e=leg(hx,hy,fx,fy,134,142,s>0?78:112,c,s>0?-1:1);path(`M${e[0]-16} ${e[1]-18}L${e[0]+20} ${e[1]-16}L${e[0]+46} ${e[1]+4}L${e[0]+50} ${e[1]+14}L${e[0]-18} ${e[1]+14}Z`,c)}
  const w=run*Math.sin(ph+1.4)*44-(run?46:0);fourrure(lisse([[-300,-352,6],[-400,-330+w*.4,20],[-500,-262+w,34],[-590,-176+w,30],[-520,-186+w,30],[-420,-250+w*.5,26],[-320,-280,8]],6),c,t);
  fourrure(CORPS,c,t);
- at(368,-452,1.12,o.head||0,()=>{at(0,24,1,J*.7,()=>{path('M-54-20L128 2C146 6 146 22 128 24L30 48L-54 46Z',c);for(let i=0;i<5;i++)path(`M${46+i*17} 4L${55+i*17} ${-18-(i===4?18:0)}L${64+i*17} 6Z`,SK2)});
-  path('M-96-10C-92-74-34-104 26-92C58-86 72-66 92-58L160-46C186-40 190-10 168-2L72 20C44 36 4 60-44 62C-90 52-100 24-96-10Z',c);path('M-66-66L-92-172L-6-92Z',c);path('M-16-86L0-176L48-82Z',c);for(let i=0;i<6;i++)path(`M${70+i*17} ${13-i*2}L${79+i*17} ${38-i*2+(i===4?24:0)}L${88+i*17} ${11-i*2}Z`,SK2);for(let i=0;i<5;i++)path(`M${-70+i*20} 40L${-104+i*16} ${96-i*3}L${-40+i*20} 46Z`,c);
-  if(o.eye!==0){const E1=o.eyeC||VIF;if(!o.eyeC)lueur(44,-46,120,.7);path('M22-46C36-64 58-60 72-42C56-34 36-34 22-46Z',E1);ell(49,-48,4,9,NIGHT)}});g.restore()}
+ if((o.head||0)<-.3)path('M250-470C300-560 400-590 450-540L470-400L300-330Z',c);at(368,-452,1.12,o.head||0,()=>tete(o,c,J,o.vite||0));g.restore()}
 // de face, gueule. J : ouverture 0..1 ; repère centré entre les yeux
 function gueule(t,o={}){const J=o.jaw??0,c=o.c||'#08080b',c2=o.c2||'#1d1d22',H=J*330;const pts=[];for(let i=0;i<=46;i++){const a=i/46*TAU-Math.PI/2,sp=(i&1)?1:1.17+rnd(i)*.13,rx=330,ry=a>0&&a<Math.PI?400+H*.55:300;pts.push([Math.cos(a)*rx*sp,30+Math.sin(a)*ry*sp])}
  ell(0,60+H*.35,310,285+H*.35,c);for(const k of[-1,1]){ell(k*185,-175,84,84,c);ell(k*112,-205,56,56,c)}path('M-250-180L-330-470L-90-280Z',c);path('M250-180L330-470L90-280Z',c);path('M-236-220L-292-400L-140-280Z',c2);path('M236-220L292-400L140-280Z',c2);poly(pts,c);

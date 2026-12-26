@@ -1,0 +1,4 @@
+// node montage.js ../dossier : écrit audio/montage.json (transitions, impacts, éclats, plans) pour que les bruitages suivent l'image
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');(async()=>{const D=path.resolve(process.argv[2]),b=await chromium.launch({args:['--allow-file-access-from-files']}),p=await b.newPage();p.on('pageerror',e=>{console.error(e.message);process.exitCode=1});
+await p.goto('file://'+D+'/index.html');await p.evaluate(()=>ready);const r=await p.evaluate(()=>({DUR:DUREE,X,TR,HIT,NG,RG,SC:SC.map(s=>s[0])}));fs.writeFileSync(D+'/audio/montage.json',JSON.stringify(r));const c=r.SC,e=[...new Set([...c,...r.HIT.map(h=>h[0])])].sort((a,b)=>a-b);
+console.log('plans',c.length,'événements',e.length,'soit un toutes les',(r.DUR/e.length).toFixed(2),'s ; plan le plus long',Math.max(...c.map((a,i)=>(c[i+1]??r.DUR)-a)).toFixed(2));for(let i=1;i<c.length;i++)if(c[i]<c[i-1])console.log('ORDRE',c[i-1],c[i]);await b.close()})()

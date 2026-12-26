@@ -15,11 +15,12 @@ function mega(s,t,a,b,y,px,o={}){if(t<a||t>b)return;const[z,al]=slam(t,a,.14,o.z
 function compte(lab,v,a,t,y=214){const pop=1+.5*Math.exp(-(t-a)*9),s=lab+'  '+v;at(540,y,pop,Math.sin(t*70)*.03*Math.exp(-(t-a)*8),()=>{const w=tw(s,58,'Elite')+70;g.fillStyle='rgba(5,5,6,.9)';g.fillRect(-w/2,-50,w,92);const l=tw(lab+'  ',58,'Elite');T(lab,-w/2+35,18,58,'Elite',SK2,'left');T(v,-w/2+35+l,18,58,'Elite',VIF,'left')})}
 // cœur : accélère de b0 à b1 battements par minute ; se tait pendant les coupes
 const phase=t=>{const a=COEUR.b0/60,b=COEUR.b1/60;return a*t+(b-a)*t*t/(2*END)},muet=t=>COEUR.coupes.some(([a,b])=>t>=a&&t<b);
-const hb=t=>{if(muet(t))return 0;const f=phase(t)%1;return Math.exp(-f*9)+.6*Math.exp(-Math.max(0,f-.27)*11)*(f>.27)};
+const pouls=t=>{let p=0;if(window.MUS&&!muet(t))for(const[a,v]of MUS.coups)if(t>=a&&t<a+.3)p=Math.max(p,v*Math.exp(-(t-a)*11));return p}; // coups de la musique
+const hb=t=>{if(muet(t))return 0;if(window.MUS){const f=(t/MUS.B)%1;return Math.exp(-f*6)*(Math.floor(t/MUS.B)%2?.7:1)}const f=phase(t)%1;return Math.exp(-f*9)+.6*Math.exp(-Math.max(0,f-.27)*11)*(f>.27)};
 let bc,bq;const copie=()=>{if(!bc){bc=document.createElement('canvas');bc.width=W/2;bc.height=H/2;bq=bc.getContext('2d')}bq.drawImage(cv,0,0,W/2,H/2);return bc};
 let pc,pq,pk=null;
 const dessine=t=>{let sx=0,sy=0,sr=0;for(const[a,p]of HIT)if(t>=a&&t<a+.5){const d=Math.exp(-(t-a)*9)*p;sx+=Math.sin((t-a)*92)*d;sy+=Math.cos((t-a)*78)*d;sr+=Math.sin((t-a)*64)*d*.0009}
- const c=muet(t)?.2:1,hx=(Math.sin(t*2.3)*7+Math.sin(t*5.1)*3)*c,hy=(Math.cos(t*1.9)*8+Math.sin(t*4.3)*3)*c,z=1.035+hb(t)*.016;
+ const c=muet(t)?.2:1,hx=(Math.sin(t*2.3)*7+Math.sin(t*5.1)*3)*c,hy=(Math.cos(t*1.9)*8+Math.sin(t*4.3)*3)*c,z=1.035+hb(t)*.016+pouls(t)*.030;
  g.setTransform(1,0,0,1,0,0);sh(0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#050506';g.fillRect(0,0,W,H);
  g.save();g.translate(540+sx+hx,860+sy+hy);g.rotate(sr+Math.sin(t*1.3)*.004*c);g.scale(z,z);g.translate(-540,-860);let f=SC[0][1];for(const[a,q]of SC)if(t>=a)f=q;f(t);g.restore();g.globalAlpha=1;g.globalCompositeOperation='source-over';sh(0)};
 function avant(a){if(!pc){pc=document.createElement('canvas');pc.width=W;pc.height=H;pq=pc.getContext('2d')}if(pk!==a){const G=g;g=pq;dessine(a-1/60);g=G;pk=a}return pc}

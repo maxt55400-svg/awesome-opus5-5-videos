@@ -6,7 +6,7 @@ const X={ret:M('retourne'),pas:M('pas'),ignore:M('ignore')-.16,moutons:M('mouton
  trois:M('trois')-.03,terreur:M('terreur'),plus:M('plus',1)-.05,qv:M('quatrevingts'),morts:M('morts'),pay:M('paysan')-.12,attend:M('lattend'),bois:M('bois'),seul:M('seul'),feu:M('feu'),sil:M('silence'),loups:M('loups')-.1,hist:M('historiens'),corps:M('corps')-.16,bete:M('bete'),disp:M('disparu'),alors:M('alors')-.05,gratte:M('gratte'),derr:M('derriere'),toi:M('toi')};
 const END=DUREE,SH=X.feu; // instant du coup de feu
 // cœur : de 80 à 150 battements par minute, arrêt net au coup de feu, puis reprise
-const B=MUS.B,GAL=.75/B,ARRET=64*B,REPRISE=76*B,SAUT=116*B; // un temps, foulées par seconde, silence, reprise, coup final
+const B=MUS.B,GAL=.75/B,ARRET=60*B,REPRISE=72*B,SAUT=112*B; // un temps, foulées par seconde, silence, reprise, coup final
 const hb=t=>{if(t>=SH&&t<X.loups)return 0;const T2=t<ARRET||t>REPRISE&&t<SH||t>=X.corps?B:2*B,f=(t/(t<X.gev?2*B:T2))%1;return Math.exp(-f*(T2===B?6:9))+(T2===B?0:.6*Math.exp(-Math.max(0,f-.27)*11)*(f>.27))};
 const pouls=t=>{let p=0;for(const[a,v]of MUS.coups)if(t>=a&&t<a+.3)p=Math.max(p,v*Math.exp(-(t-a)*11));return p}; // coups de la musique
 const fog=(t,y,a,n=4,h=80)=>{for(let i=0;i<n;i++){const x=((t*(40+i*17)+i*470)%1900)-400;at(x,y+i%2*30,[1,h/300],0,()=>{const q=g.createRadialGradient(0,0,0,0,0,560);q.addColorStop(0,`rgba(200,198,192,${a*1.5})`);q.addColorStop(1,'rgba(200,198,192,0)');g.fillStyle=q;g.fillRect(-560,-560,1120,1120)})}};

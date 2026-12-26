@@ -89,12 +89,12 @@ def shot():
     for k,a in((.28,.35),(.55,.22),(.95,.13)):n=int(k*SR);x[n:]+=a*flt(noise(d),[90,1500],'band')[:len(x)-n]*np.exp(-t[:len(x)-n]*7)
     return env(np.tanh(x*1.2),.0005,.5)
 def heart():return thump(48,.3,.25)*1.0
-SH=X.feu;B=TP['B'];ARRET,REPRISE,SAUT=64*B,76*B,116*B
+SH=X.feu;B=TP['B'];ARRET,REPRISE,SAUT=60*B,72*B,112*B
 # ---- le cœur : sur les temps, seulement quand la musique se retient
 def coeur(a,b,g):
     u=a
     while u<b-.05:F(u,heart(),g);F(u+.27*2*B,heart(),g*.62);u+=2*B
-coeur(0,X.ign-.1,.8);coeur(ARRET+2*B,X.non-.1,1.15);coeur(98*B,X.corps,.9)
+coeur(0,X.ign-.1,.8);coeur(ARRET+2*B,X.non-.1,1.15);coeur(94*B,X.corps,.9)
 for k,h in((.52,1.3),(.52+1.5*B,1.05),(.52+3.4*B,.7)):F(SH+k,heart(),h)  # trois battements, puis plus rien
 F(X.sil+.5,riser(X.loups-X.sil-.5),.6)
 # ---- le galop : quatre appuis par foulée, comme les pattes à l'image (trois foulées pour quatre temps)

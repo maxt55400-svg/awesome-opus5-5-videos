@@ -173,7 +173,7 @@ mus,fx=bus['mus'],rev(bus['fx'],.14)
 v=wavfile.read(f"{H}/voice.wav")[1].astype(float)/32768;v=flt(v,85,'high')
 e=np.sqrt(np.convolve(v**2,np.ones(2400)/2400,'same'));e/=e.max();n=int(.12*SR);duck=np.convolve(np.clip(e*3.2,0,1),np.hanning(n)/np.hanning(n).sum(),'same')
 v/=np.sqrt((v[e>.1]**2).mean());v*=.13
-mus*=.074/np.sqrt((mus**2).mean());fx*=.040/np.sqrt((bus['fx']**2).mean())
+mus*=.037/np.sqrt((mus**2).mean());fx*=.040/np.sqrt((bus['fx']**2).mean())
 mix=mus*(1-.60*duck[:,None])+fx*(1-.45*duck[:,None])+v[:,None]
 mix=np.tanh(mix*1.15)/1.15
 wavfile.write(f"{H}/mix.wav",SR,(np.clip(mix/np.abs(mix).max()*.9,-1,1)*32767).astype(np.int16))

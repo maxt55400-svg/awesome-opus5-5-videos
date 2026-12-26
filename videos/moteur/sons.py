@@ -108,7 +108,7 @@ def automate():  # transitions, impacts et éclats lus dans le montage (montage.
         elif p>=14:F(a,thump(66,.35,1),.5+p/40);F(a,knock(170,.18),.35)
         else:F(a,thump(80,.2,.8),.5)
     for a in G["NG"]:F(a,flt(noise(.12),3000,'high')*np.exp(-T(.12)*40),.45)
-def finir(musique=.074,bruits=.040):
+def finir(musique=.037,bruits=.040):
     mus=wavfile.read(f"{H}/musique_calee.wav")[1][:N].astype(float)/32768;bus['mus'][:len(mus)]=mus
     # ---- pièce, compression latérale, mix
     ir=np.stack([noise(.9)*np.exp(-T(.9)*7) for _ in(0,1)],1);ir=np.stack([flt(ir[:,c],[250,5200],'band') for c in(0,1)],1);ir/=np.sqrt((ir**2).sum(0))

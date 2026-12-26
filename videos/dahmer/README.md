@@ -2,15 +2,9 @@
 
 Vidéo verticale en film noir, noir et rouge, calée sur « Signature horreur ».
 
-**État** : montage, décors et bruitages prêts. La voix actuelle est provisoire (synthèse locale Piper). Texte à générer avec Kevan : `audio/voix_a_generer.txt`.
+41,3 s, 29 plans. « Poignet », « Jeffrey » et « vraiment » tombent sur les plus gros coups du morceau (19,1 s ; 29,6 s ; 40 s).
 
-## Mettre la voix définitive
-```
-python3 ../moteur/serre.py voix.mp3 audio/voice_raw.wav "" 1.04
-python3 ../moteur/transcrire.py . ; python3 ../moteur/caler.py . ; rm audio/*_suite*
-# régler audio/musique.json, puis
-python3 ../moteur/caler_musique.py . ; node ../moteur/montage.js . ; python3 audio/mix.py
-```
+Voix : Kevan (ElevenLabs, v4), `audio/voix_kevan.mp3`, texte dans `audio/voix_a_generer.txt`. Musique fournie par l'auteur de la chaîne, à copier depuis `../musiques/signature-horreur.mp3` vers `audio/`.
 
 ## Parti pris
 Ni sang, ni corps, ni visage. Les victimes sont des bougies, les photos restent noires, le condamné est une silhouette. La victime de 14 ans n'est pas nommée.

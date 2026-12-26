@@ -1,5 +1,5 @@
 // Outils : couleurs, easings, papier découpé, trame
-const PAPER='#cfcdc8',NIGHT='#08080a',RED='#77756f',YEL='#FFC21A';
+const PAPER='#cfcdc8',NIGHT='#08080a',RED='#77756f',VIF='#FF1C24';
 const cv=document.getElementById('c');let g=cv.getContext('2d',{alpha:false});
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,k)=>a+(b-a)*k,TAU=Math.PI*2;
 const E={

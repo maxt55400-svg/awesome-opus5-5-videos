@@ -38,15 +38,15 @@ function detective(){
  g.lineWidth=5;g.lineCap='round';g.strokeStyle='#8d8a83';g.stroke(P('M372 268C386 196 410 150 450 140'));g.stroke(P('M176 390C200 360 270 352 344 346'));
  finish(.72)}
 
-// silhouette dans le trou de serrure
+// silhouette dans le trou de serrure : rouge, image nette (sans grain)
 function serrure(){
  fillAll('#121216');fillAll(rad(540,470,200,640,'#2c2c33','#0b0b0e'));
  const H=P('M540 62C350 62 212 200 212 372C212 492 276 590 372 646L220 1120L860 1120L708 646C804 590 868 492 868 372C868 200 730 62 540 62Z');
  g.save();g.lineWidth=54;g.lineJoin='round';g.strokeStyle='#3c3c44';g.stroke(H);g.lineWidth=36;g.strokeStyle='#08080a';g.stroke(H);g.restore();
- clipTo(H,()=>{fillAll(YEL);fillAll(rad(540,420,80,620,'rgba(255,236,170,.75)','rgba(255,194,26,0)','rgba(150,90,0,.55)'));
+ clipTo(H,()=>{fillAll('#E8141C');fillAll(rad(540,420,60,620,'rgba(255,120,96,.7)','rgba(255,28,30,0)','rgba(70,0,6,.62)'));
   at(540,415,.8,0,()=>{g.translate(-540,-425);g.fillStyle=BLK;g.fill(COAT);g.fill(NECK);g.fill(HEAD);g.fill(BRIM);g.fill(CROWN);g.fillRect(60,1100,960,600);
    at(540,524,1,-.075,()=>{for(const s of[-1,1])path(`M${s*40} 10C${s*62}-14 ${s*104}-16 ${s*124} 4C${s*102} 20 ${s*62} 24 ${s*40} 10Z`,SK)})})});
- finish(.75)}
+ g.lineWidth=5;g.strokeStyle=BLK;g.stroke(H);fillAll(rad(540,540,330,620,'rgba(0,0,0,0)','rgba(0,0,0,.6)'))}
 
 // profil devant la lune jaune
 function lune(){

@@ -3,10 +3,11 @@
 Vidéo verticale 1080×1920, 60 i/s, 37 s. Suite de `../ligonnes`, en plus nerveux et plus oppressant.
 
 ## Le parti pris
-- Style film noir. Le jaune n'appartient qu'aux yeux de la Bête et aux mots clés.
+- Style film noir. Le rouge n'appartient qu'aux yeux de la Bête et aux mots clés.
 - Oppression continue : battement de cœur de 80 à 150 par minute, cadre qui se resserre au même rythme, nappe grave qui monte. Tout s'arrête net au coup de feu, puis reprend.
 - Un impact, une coupe ou une transition toutes les secondes environ : griffes, filé, zoom, éclair, négatif, secousse.
 - Des yeux apparaissent un instant au bord du cadre.
+- Image nette : ni grain, ni rayures, ni poussière.
 - Pas de sang, pas de corps : les disparus deviennent des croix.
 - La fin bondit vers le spectateur et reboucle sur la première image.
 

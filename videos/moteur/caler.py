@@ -10,7 +10,7 @@ for i,p in enumerate(G):
   for tok in p.split():
     k='*' in tok;tok=tok.replace('*','')
     if tok in('«',):pre='« ';continue
-    if tok in('»',':'):ws[-1]['w']+=' '+tok;continue
+    if tok in('»',':','!'):ws[-1]['w']+=' '+tok;continue
     ws.append({"w":(pre if (pre:=locals().get('pre','')) else '')+tok,"k":k});pre=''
   C.append(ws)
 F=[w for c in C for w in c]
@@ -41,7 +41,7 @@ for w in F:
     if z0-.14<=w['t']<z1:w['t']=round(z1,3)
 # après un point, la phrase suivante attend la fin de la vraie pause
 for p,w in zip(F,F[1:]):
-  if p['w'].endswith('.') and not any(p['t']<z1<=w['t']+.05 for z0,z1 in Z):
+  if p['w'][-1] in '.!' and not any(p['t']<z1<=w['t']+.05 for z0,z1 in Z):
     for z0,z1 in Z:
       if p['t']<z0<w['t']+.5:w['t']=round(z1,3);break
 F[0]['t']=LEAD

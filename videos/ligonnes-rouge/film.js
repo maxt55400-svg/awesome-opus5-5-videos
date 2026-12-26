@@ -17,7 +17,7 @@ function surv(t,a,b,z0,z1,dy=0,e=Li){const[x,y]=vit(t);plan(t,a,b,[z0,z0>1.2?x:5
 const eteint=k=>{if(k>0)voile(k,'3,3,4')};
 // ---------- plans
 const P=[
-[0,t=>plan(t,0,X.ret,[2.05,540,560,-.05],[1.75,540,600,-.02],()=>note(t),E.out)],
+[0,t=>plan(t,0,X.ret,[1.66,540,720,-.03],[1.5,540,720,-.01],()=>note(t),Li)],
 [X.ret,t=>plan(t,X.ret,X.exp,[2.2,560,640,.05],[1.95,540,700,.02],()=>note(t),E.out)],
 [X.exp,t=>plan(t,X.exp,X.merci,[2.1,540,800,-.04],[1.8,540,850,0],()=>{note(t);doigts(seg(t,X.exp+.15,X.merci,S))},E.out)],
 [X.merci,t=>plan(t,X.merci,X.un,[3.6,540,1035,.04],[3.0,540,1035,0],()=>note(t),E.out)],
@@ -65,5 +65,7 @@ function dessus(t){
  mega('DISPARUS',t,X.disparu+.14,X.lettre,1180,180,{c:VIF,ls:4,r:-.03});
  mega('FAUX.',t,X.secr+.3,X.depart-.12,1130,230,{fond:'rouge',r:-.06});mega('FAUX.',t,X.amerique+.3,X.mais,430,230,{fond:'rouge',r:.05});
  mega('PRINCIPAL SUSPECT',t,X.suspect,X.xavier-.06,1230,110,{fond:'rouge',r:-.04});
- mega('DERNIÈRE IMAGE',t,X.filme+.02,X.hotel-.08,430,120,{fond:'rouge',r:-.03});
+ mega('DERNIÈRE IMAGE',t,X.filme+.02,X.hotel-.08,1170,120,{fond:'rouge',r:-.03});
  mega('15 ANS',t,X.quinze+.15,X.reste-.1,400,230,{c:VIF,r:-.03});mega('INTROUVABLE',t,X.apres,X.reste-.1,660,130,{fond:'rouge',r:.03})}
+// ---------- prises : 34 idées de plans, 20 coupes à l'écran
+apaiser([[0,0],[3,4],[5,5],[6,7],[8,8],[9,9],[10,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[19,19],[20,20],[21,21],[23,22],[25,26],[27,27],[28,29],[30,(t,a,b)=>vue(1.02+.1*seg(t,a,b,Li),540,880,0,()=>s7(t))],[32,32]]);

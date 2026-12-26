@@ -15,6 +15,7 @@ bash finalise.sh ../film nom                             # -14 LUFS, H.264 + AAC
 Les scripts Node demandent `NODE_PATH=$(npm root -g)` pour trouver Playwright.
 
 - `choc.js` : caméra, transitions (lame, déchirure, poinçon, volets, filé, zoom, parasites), impacts, cœur, pulsation sur les coups de la musique, sous-titres.
+- `apaiser([[début, plan], …])` dans `choc.js` : regroupe les plans trop courts en prises et espace impacts, transitions et éclats.
 - `noir.js`, `lib.js` : dessin, lumière, accent rouge `VIF`. Ni grain ni rayures.
 - `musique.json` : `coupes` (extraits du morceau, ou `[null, durée]` de silence), `poser` (mot, numéro, instant), `volume`. Le script signale les phrases qui se chevauchent.
 

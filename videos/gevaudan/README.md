@@ -7,7 +7,7 @@ Vidéo verticale 1080×1920, 60 i/s, 42,1 s, montée sur la musique « La meute 
 - La musique commande le montage. Hurlement du morceau : la Bête hurle. Premier drop (5,7 s) : « les enfants ». Arrêt de la musique (22,9 s) : le trophée est figé, mais son ombre hurle. Second drop (27,1 s) : « ça recommence ». Coup final (41,4 s) : le bond.
 - Chaque coup du morceau donne une légère pulsation au cadre, et le cœur bat sur les temps. Tout s'arrête net au coup de feu : trois battements, puis la ligne plate.
 - La Bête court en vrai galop : quatre appuis décalés, dos qui se plie et se détend, articulations limitées, phase suspendue. Trois foulées pour quatre temps, et les pas entendus sont ceux de l'image (`bete.js`, `galop`).
-- Un impact, une coupe ou une transition toutes les secondes environ : griffes, filé, zoom, éclair, négatif, secousse.
+- Rythme lisible : des plans de 2 s en moyenne, au moins 1 s entre deux impacts, aucun flash en négatif, peu de secousses.
 - Des yeux apparaissent un instant au bord du cadre.
 - Image nette : ni grain, ni rayures, ni poussière.
 - Pas de sang, pas de corps : les disparus deviennent des croix.
@@ -15,14 +15,14 @@ Vidéo verticale 1080×1920, 60 i/s, 42,1 s, montée sur la musique « La meute 
 
 ## Fabriquer
 ```
-python3 audio/transcrire.py     # voice_raw.wav -> mots.json (faster-whisper)
-python3 audio/caler.py          # voice.wav, captions.js, tempo.json
+python3 ../moteur/transcrire.py .   # voice_raw.wav -> mots.json (faster-whisper)
+python3 ../moteur/caler.py .        # voice.wav, captions.js, tempo.json
 python3 ../moteur/caler_musique.py .   # voix et repères posés sur les temps (audio/musique.json)
 python3 audio/mix.py            # bruitages synthétisés + musique + voix
 NODE_PATH=$(npm root -g) node render.js video out/muet.mp4
 bash finalise.sh                # out/gevaudan-ne-te-retourne-pas.mp4
 ```
-Pour une autre voix : `python3 audio/serre.py nouvelle_voix.mp3 audio/voice_raw.wav`, puis relancer : images, sous-titres et sons se recalent sur les mots.
+Pour une autre voix : `python3 ../moteur/serre.py nouvelle_voix.mp3 audio/voice_raw.wav "" 1.04`, puis relancer : images, sous-titres et sons se recalent sur les mots.
 
 ## Les faits
 Source : article « Bête du Gévaudan » de Wikipédia en français, consulté le 26 décembre 2026, qui cite notamment Jean-Marc Moriceau.
@@ -36,7 +36,7 @@ Source : article « Bête du Gévaudan » de Wikipédia en français, consulté 
 - « Elle ignore les moutons » résume le constat que ses attaques visaient les humains. « Un seul coup de feu » suit le récit traditionnel.
 
 ## Crédits
-- Voix : « Kevan - Voix Storytelling Cinématique / Documentaire » (ElevenLabs, modèle v4), `audio/voix_kevan.mp3`. Silences resserrés et tempo +6 % par `audio/serre.py`.
+- Voix : « Kevan - Voix Storytelling Cinématique / Documentaire » (ElevenLabs, modèle v4), `audio/voix_kevan.mp3`. Voix nerveuse, sans chuchotement. Silences resserrés et tempo +4 % par `../moteur/serre.py`.
 - Musique : « La meute », fournie par l'auteur de la chaîne. À copier depuis `../musiques/la-meute.mp3` vers `audio/`.
 - Bruitages : synthétisés par `audio/mix.py`.
 - Polices : Special Elite (Apache 2.0), Old Standard TT (OFL).

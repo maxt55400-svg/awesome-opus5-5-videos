@@ -114,7 +114,6 @@ F(X.veut-.15,whoosh(.32,300,3500,.5),.9);F(X.enf-.42,reverse(.42),.7);F(X.enf-.0
 # ---- Gévaudan : la foudre
 for u,g in((X.gev,1),(X.an,1.25)):F(u,boom(1.4),g);F(u,flt(noise(1.6),[60,2600],'band')*np.exp(-T(1.6)*2.6)*(.6+.4*np.sin(2*np.pi*11*T(1.6))),.55*g);F(u,flt(noise(.2),3000,'high')*np.exp(-T(.2)*40),.5)
 d=X.je-X.gev;F(X.gev,env(flt(noise(d),[1500,8000],'band'),.1,.2),.09)
-E1=X.an+2*B;F(E1,boom(1.5,1.4,40),1.1);F(E1,flt(noise(.2),3000,'high')*np.exp(-T(.2)*40),.5);F(E1+.08,growl(.7,60),1.1)
 # ---- Jeanne
 F(X.je-.12,whoosh(.3,300,3000,.5),.8);d=X.puis-X.je;F(X.je,env(flt(noise(d),[250,900],'band')*(.6+.4*np.sin(2*np.pi*.6*T(d))),.2,.2),.18)
 for i in range(3):F(X.je+.3+i*.55,metal(1480+i*60,.5),.10,.4)
@@ -126,12 +125,12 @@ for u,g,n in((X.au,.9,1),(X.dix,1.1,4),(X.cinq,1.4,9)):
     for i in range(n):F(u+.03+i*.028,knock(150+i*22,.14),.5,R.uniform(-.7,.7))
 F(X.puis,claw(),1.0);
 # ---- volets, portes, planches
-for u in(X.des,X.des+.55*(X.ent-X.des),X.ent):F(u+.12,thump(85,.35,1),1.2);F(u+.12,knock(230,.2),1.0);F(u,creak(.14),.5)
+for u in(X.des,):F(u+.12,thump(85,.35,1),1.2);F(u+.12,knock(230,.2),1.0);F(u,creak(.14),.5)
 for i in range(3):F(X.barr+.08+i*.14,knock(330-i*40,.16),1.2,(-1)**i*.4);F(X.barr+.08+i*.14,thump(100,.22,1),1.0)
-F(X.barr+.45,growl(.6,55),.7)
+F(X.barr+.5,growl(.6,55),.7)
 # ---- le roi
-F(X.roi-.12,whoosh(.28,300,3000,.5),.8);F(X.roi+.2,thump(75,.4,1),1.3);F(X.roi+.2,paper(.2,10),.5)
-u=X.mei
+F(X.roi-.12,whoosh(.28,300,3000,.5),.8);F(X.roi+.2,thump(75,.4,1),1.0)
+u=X.roi+.3
 while u<X.loup:F(u,thump(78,.2,.9),.8);F(u+.02,grav(),.5);u+=.196
 for i in range(3):F(M('chasseurs')+i*.10,metal(720,.12),.25,(-1)**i*.5)
 # ---- le loup
@@ -143,12 +142,11 @@ for i in range(9):F(X.emp+.08+i*.05,flt(noise(.045),[2500,8000],'band')*np.hanni
 F(X.fini-.02,thump(70,.4,1),1.5);F(X.fini-.02,knock(160,.25),.9)
 # ---- silence, puis NON
 F(X.non,boom(2,1.8,36),1.5);F(X.non,growl(1.3,44),1.3);
-n=0;u=X.deux
-while u<REPRISE-.1:F(u,claw(.25) if n%2 else thump(60,.3,1),.7);u+=B;n+=1
 F(REPRISE-.02,boom(1.8),1.3);F(REPRISE-.02,claw(),1.1);F(REPRISE,growl(1.2,74),1.0)
 F(ARRET,boom(1.6,1.6,34),1.2);F(ARRET+2*B,growl(1.1,40),.7);F(X.non-1.2,riser(1.15),.6)
-D=B
-for i in range(4):F(X.trois+i*D,boom(1.3,.7,44+4*i),.9);F(X.trois+i*D,metal(180+40*i,.6),.35)
+D=(X.plus-X.trois-.1)/4
+F(X.trois,boom(1.3,.7,44),.9)
+for i in range(4):F(X.trois+i*D,metal(180+40*i,.5),.35);F(X.trois+i*D,knock(200,.14),.5)
 F(X.trois,claw(),1)
 for i in range(11):F(X.plus+i*.03,knock(170+i*20,.12),.45,-.6+.12*i)
 F(X.qv,boom(1.5),1.0);F(X.morts,boom(1.9,1.6,36),1.25);

@@ -58,7 +58,7 @@ const P=[
 [X.arr,t=>plan(t,X.arr,X.rep-.1,[1.7,430,1250,.03],[2.3,640,1020,0],()=>s7(F(t,X.arr,X.rep-.1,20.7,22.4)))],
 [X.rep-.1,t=>{const f=F(t,X.rep-.1,X.seul+.2,22.75,23.85);plan(t,X.rep-.1,X.seul,[2.7,694,1030,0],[1.9,720,1060,.02],()=>{s7(f);braise(f,seg(t,X.rep+.1,X.rep+.25,Li))})}],
 [X.seul,t=>{const f=F(t,X.seul,X.fam,23.85,24.7);plan(t,X.seul,X.fam,[1.25,620,900,-.03],[1.5,760,980,.02],()=>{s7(f);braise(f,1)})}],
-[X.fam,t=>plan(t,X.fam,X.disp-.1,[1.9,t<X.cher?290:790,540,.04],[1.7,t<X.cher?290:790,520,-.02],()=>s8(F(t,X.fam,X.disp-.1,25.1,25.6)))],
+[X.fam,t=>plan(t,X.fam,X.disp-.1,[1.9,290,540,.04],[1.7,790,520,-.02],()=>s8(F(t,X.fam,X.disp-.1,25.1,25.6)))],
 [X.disp-.1,t=>plan(t,X.disp-.1,X.noms,[1.35,540,600,0],[1.12,540,640,0],()=>s8(F(t,X.disp-.1,X.noms,25.7,26.7)),E.out)],
 [X.noms,t=>plan(t,X.noms,X.pour,[1.1,540,980,-.02],[1.3,540,1080,.02],()=>s8(F(t,X.noms,X.pour,27.0,28.2)))],
 [X.pour,t=>plan(t,X.pour,X.seul2,[1.3,540,1080,.02],[1.9,540,1010,0],()=>s8(F(t,X.pour,X.seul2,28.25,28.84)),E.in)],
@@ -106,3 +106,5 @@ function dessus(t){
  mega('1922',t,X.d22,X.est-.1,430,270,{r:.03,c:VIF});
  if(t>LAME+.12&&t<X.cette){g.globalAlpha=clamp((t-LAME-.12)/.05);T('25 FÉVRIER 1922',540,820,84,'Elite',SK2,'center',4);T('VERSAILLES',540,930,60,'Elite',VIF,'center',8);g.globalAlpha=1}
  mega('ALLER SIMPLE',t,X.lui3,END-.5,1150,140,{c:VIF,r:-.05})}
+// ---------- prises : 48 idées de plans, 27 coupes à l'écran
+apaiser([[0,0],[1,1],[2,3],[4,4],[6,7],[9,9],[11,12],[13,13],[15,15],[17,17],[19,20],[21,22],[23,24],[25,25],[28,28],[30,31],[32,32],[33,33],[34,35],[36,36],[37,37],[38,38],[39,39],[41,42],[43,43],[44,44],[45,45],[46,46],[47,47]]);

@@ -37,6 +37,6 @@ Source : article « Bête du Gévaudan » de Wikipédia en français, consulté 
 
 ## Crédits
 - Voix : « Kevan - Voix Storytelling Cinématique / Documentaire » (ElevenLabs, modèle v4), `audio/voix_kevan.mp3`. Silences resserrés et tempo +6 % par `audio/serre.py`.
-- Musique : « La meute », fournie par l'auteur de la chaîne. Le fichier n'est pas dans le dépôt : le déposer dans `audio/la-meute.mp3` avec son analyse `la-meute.json`.
+- Musique : « La meute », fournie par l'auteur de la chaîne. À copier depuis `../musiques/la-meute.mp3` vers `audio/`.
 - Bruitages : synthétisés par `audio/mix.py`.
 - Polices : Special Elite (Apache 2.0), Old Standard TT (OFL).

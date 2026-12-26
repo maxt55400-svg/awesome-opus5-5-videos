@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Le mot : l'affaire Dupont de Ligonnès</title>
+<style>
+@font-face{font-family:Elite;src:url(../moteur/fonts/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:OldS;src:url(../moteur/fonts/old-standard-tt-latin-700-normal.woff2)}
+html,body{margin:0;background:#0b0b0f;height:100%;display:grid;place-items:center}canvas{height:100vh;display:block}
+</style><canvas id="c" width="1080" height="1920"></canvas>
+<script src="captions.js"></script><script src="../moteur/lib.js"></script><script src="../moteur/noir.js"></script><script src="figures.js"></script><script src="../moteur/choc.js"></script><script src="scenes.js"></script><script src="film.js"></script>
+<script>
+window.ready=Promise.all(['Elite','OldS'].map(f=>document.fonts.load('80px '+f,'É'))).then(()=>{init();if(typeof setup==='function')setup();frame(0)});
+if(!navigator.webdriver)ready.then(()=>{const q=new URLSearchParams(location.search).get('t');if(q!==null)return frame(+q);const t0=performance.now();(function l(n){frame(((n-t0)/1000%DUREE+DUREE)%DUREE);requestAnimationFrame(l)})(t0)});
+</script></html>

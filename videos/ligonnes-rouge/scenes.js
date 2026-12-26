@@ -107,7 +107,7 @@ function s5(t){const q=Math.floor(t*8)/8,dis=t>X.disparait+.28;fillAll('#0c0c0f'
   // voiture abandonnée
   at(330,1010,1.0,0,()=>{ell(0,70,250,34,'rgba(0,0,0,.5)');path('M-262 44C-270 8-262-22-232-36L-150-48C-104-92-64-112-6-114C64-116 112-96 158-50C214-42 262-28 268 10L264 44Z','#232327');path('M-134-50C-94-86-60-98-14-100L-14-52Z','#8f8d89');path('M2-100C56-100 92-86 128-52L2-52Z','#8f8d89');line([[-6,-104],[-6,30]],3,'#0c0c0f');line([[-256,-6],[258,-6]],3,'#5b5a5c');line([[14,-28],[40,-28]],4,'#77756f');line([[-262,30],[266,30]],7,'#0c0c0f');for(const x of[-168,172]){ell(x,44,43,43,'#050506');ell(x,44,26,26,'#77756f');for(let i=0;i<5;i++)line([[x,44],[x+Math.cos(i*1.257)*24,44+Math.sin(i*1.257)*24]],5,'#3a3a3e')}path('M214-30L250-20L256-4L222-10Z','#f3f1ec')});
   // l'homme s'éloigne à pied
-  if(!dis){const a=clamp((q-(X.camera-.1))/(X.disparait+.28-X.camera+.1)),x=lerp(560,1010,a),y=lerp(1210,1290,a);ell(x-10,y+2,90,14,'rgba(0,0,0,.45)');at(x,y,.5,0,()=>homme(0,{phase:q*1.05,c:'#4f4e50'}))}
+  if(!dis){const a=clamp((q-(X.camera-.1))/(X.disparait+.28-X.camera+.1)),x=lerp(500,860,a),y=lerp(1210,1290,a);ell(x-10,y+2,90,14,'rgba(0,0,0,.45)');at(x,y,.5,0,()=>homme(0,{phase:q*1.05,c:'#4f4e50'}))}
   g.restore();
   // image de surveillance : lignes, bruit, incrustations
   g.fillStyle='rgba(5,5,6,.2)';for(let y=0;y<H;y+=6)g.fillRect(0,y,W,2);const n=Math.floor(t*12);

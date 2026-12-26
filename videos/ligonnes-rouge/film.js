@@ -11,13 +11,13 @@ const passant=(t,x,s,a=.86)=>shadow(()=>at(x,1980,s,0,()=>homme(t,{phase:t*1.0,c
 const note=(t,o={})=>{s1(-.001,o)};
 // ombre d'une main qui s'approche de la feuille
 const doigts=(k,a=.8)=>shadow(()=>at(lerp(1500,930,k),lerp(1750,1180,k),1.5,-.5,()=>{line([[60,140],[700,900]],210,'#000');ell(0,60,130,120,'#000');for(const[x,y,w]of[[-250,-30,54],[-235,-110,58],[-170,-180,56],[-80,-215,50]])line([[x*.25,20+y*.1],[x*.7,y*.55],[x,y]],w,'#000');line([[70,0],[60,-130]],52,'#000')}),a);
-const vit=t=>{const a=clamp((t-(X.camera-.1))/(X.disparait+.28-X.camera+.1));return[540+(lerp(560,1010,a)-540)*1.06,820+(lerp(1210,1290,a)-820)*1.06]};
+const vit=t=>{const a=clamp((t-(X.camera-.1))/(X.disparait+.28-X.camera+.1));return[540+(lerp(500,860,a)-540)*1.06,820+(lerp(1210,1290,a)-820)*1.06]};
 const rec=t=>{const M0=g.getTransform();if(Math.hypot(M0.a,M0.b)>=1.3)return;if(Math.floor(t*3)%2===0){ell(150,1352,17,17,VIF)}T('REC',190,1372,50,'Elite',VIF,'left')};
 function surv(t,a,b,z0,z1,dy=0,e=Li){const[x,y]=vit(t);plan(t,a,b,[z0,z0>1.2?x:540,z0>1.2?y-190+dy:800],[z1,z1>1.2?x:540,z1>1.2?y-190+dy:800],()=>s5(t),e);rec(t)}
 const eteint=k=>{if(k>0)voile(k,'3,3,4')};
 // ---------- plans
 const P=[
-[0,t=>plan(t,0,X.ret,[1.66,540,720,-.03],[1.5,540,720,-.01],()=>note(t),Li)],
+[0,t=>plan(t,0,X.ret,[1.28,540,760,-.03],[1.14,540,760,-.01],()=>note(t),Li)],
 [X.ret,t=>plan(t,X.ret,X.exp,[2.2,560,640,.05],[1.95,540,700,.02],()=>note(t),E.out)],
 [X.exp,t=>plan(t,X.exp,X.merci,[2.1,540,800,-.04],[1.8,540,850,0],()=>{note(t);doigts(seg(t,X.exp+.15,X.merci,S))},E.out)],
 [X.merci,t=>plan(t,X.merci,X.un,[3.6,540,1035,.04],[3.0,540,1035,0],()=>note(t),E.out)],
@@ -27,8 +27,8 @@ const P=[
 [X.avril,t=>plan(t,X.avril,X.toute-.05,[2.3,500,1120,-.04],[1.35,520,900,0],()=>s1(t))],
 [X.toute-.05,t=>plan(t,X.toute-.05,X.disparu,[1.35,510,690,0],[1.75,510,680,.015],()=>s1(t))],
 [X.disparu,t=>{plan(t,X.disparu,X.lettre,[1.75,510,680,.015],[1.25,510,800,-.01],()=>s1(t));passant(t,lerp(1500,200,seg(t,X.disparu+.1,X.lettre+.1,Li)),1.9,.7*seg(t,X.disparu+.1,X.disparu+.2,Li))}],
-[X.lettre,t=>plan(t,X.lettre,X.mission-.1,[1.6,540,460,.06],[1.35,540,560,0],()=>s2(t),E.out)],
-[X.mission-.1,t=>plan(t,X.mission-.1,X.depart-.12,[2.1,430,610,-.05],[1.85,450,620,.01],()=>s2(t))],
+[X.lettre,t=>plan(t,X.lettre,X.mission-.1,[1.25,540,560,.05],[1.1,540,640,0],()=>s2(t),E.out)],
+[X.mission-.1,t=>plan(t,X.mission-.1,X.depart-.12,[1.4,500,640,-.04],[1.25,510,660,.01],()=>s2(t))],
 [X.depart-.12,t=>plan(t,X.depart-.12,X.mais,[1.0,540,800,0],[1.5,600,880,-.03],()=>s2(t))],
 [X.mais,t=>plan(t,X.mais,X.police-.1,[1.25,540,760,0],[1.75,540,1200,.02],()=>s3(t))],
 [X.police-.1,t=>plan(t,X.police-.1,X.decouvre+.2,[1.0,540,860,0],[1.12,540,1000,0],()=>s3(t))],
@@ -49,7 +49,7 @@ const P=[
 [X.fausses-.08,t=>plan(t,X.fausses-.08,X.quinze,[1.6,520,600,-.03],[1.55,540,1100,.03],()=>{s6(t);fil(t)},Q)],
 [X.quinze,t=>plan(t,X.quinze,X.reste-.1,[1.0,540,900,0],[1.5,540,960,0],()=>s7(t),E.in)],
 [X.reste-.1,t=>vue(1.02,540,860,0,()=>s7(t))],
-[X.fin-.06,t=>plan(t,X.fin-.06,END-.52,[1.5,540,780,-.05],[1.12,540,780,0],()=>{note(t);passant(t,lerp(1500,380,seg(t,X.fin+.12,END-.45,Li)),2.0)},E.out)],
+[X.fin-.06,t=>plan(t,X.fin-.06,END-.52,[1.2,540,780,-.05],[1.02,540,780,0],()=>{note(t);passant(t,lerp(1500,380,seg(t,X.fin+.12,END-.45,Li)),2.0)},E.out)],
 [END-.52,t=>plan(t,END-.52,END,[3.4,540,700,.03],[2.05,540,560,-.05],()=>{note(t);doigts(1-seg(t,END-.5,END-.05,E.in),.85)},E.out)]];
 function fil(t){const k=seg(t,X.depuis+.3,X.depuis+.55,S),z=1+.05*seg(t,X.depuis,X.quinze,Li);if(k>0)zoom(z,540,800,()=>{line([[443,268],[443+(637-443)*k,268+(828-268)*k]],8,VIF);ell(443,268,16,16,VIF);if(k>=1)ell(637,828,16,16,VIF)})}
 const SC=P;

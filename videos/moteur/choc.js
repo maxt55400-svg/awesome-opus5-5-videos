@@ -5,13 +5,15 @@ const SANG='#7d0208',END=DUREE;
 const lueur=(x,y,r,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,28,30,${a})`);q.addColorStop(.35,`rgba(225,8,14,${a*.35})`);q.addColorStop(1,'rgba(200,0,8,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)};
 const teinte=(a=1)=>{g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=a;g.globalCompositeOperation='multiply';g.fillStyle='#ff1820';g.fillRect(0,0,W,H);g.restore()};
 const voile=(a,c='5,5,6')=>{g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle=`rgba(${c},${a})`;g.fillRect(0,0,W,H);g.restore()};
+// TikTok coupe environ 100 px de chaque côté sur les écrans allongés : caméra reculée (LARGE), gros plans adoucis (SERRE), textes entre x=100 et x=980
+const LARGE=.90,SERRE=.78,BORD=800;
 // cadre : amène (cx,cy) au centre de l'écran sans jamais montrer le bord du décor
-function vue(z,cx,cy,r,f){const m=110,x=clamp(cx,540/z-m,1080-540/z+m),y=clamp(cy,800/z-m,1920-1120/z+m);g.save();g.translate(540,800);g.rotate(r||0);g.scale(z,z);g.translate(-x,-y);f();g.restore()}
+function vue(z,cx,cy,r,f){z=z>1?Math.pow(z,SERRE):z;const m=110,q=z*LARGE,mil=(v,a,b)=>a>b?(a+b)/2:clamp(v,a,b),x=mil(cx,540/q-m,1080-540/q+m),y=mil(cy,800/q-m,1920-1120/q+m);g.save();g.translate(540,800);g.rotate(r||0);g.scale(z,z);g.translate(-x,-y);f();g.restore()}
 // plan : caméra de A vers B entre a et b. A = [zoom,x,y,angle]
 const plan=(t,a,b,A,B,f,e=Li)=>{const k=seg(t,a,b,e);vue(Math.exp(lerp(Math.log(A[0]),Math.log(B[0]),k)),lerp(A[1],B[1],k),lerp(A[2],B[2],k),lerp(A[3]||0,B[3]||0,k),f)};
 const slam=(t,a,d=.14,s=2.8)=>{const k=clamp((t-a)/d);return[lerp(s,1,E.out(k)),clamp(k*3)]};
 // mot géant qui percute. o.c couleur, o.fond 'rouge' | 'noir' | 0
-function mega(s,t,a,b,y,px,o={}){if(t<a||t>b)return;const[z,al]=slam(t,a,.14,o.z||3),j=Math.exp(-(t-a)*9)*16,F=o.fond??'noir',ls=o.ls||0,w0=tw(s,px,'Elite',ls),fit=Math.min(1,(F?830:940)/w0);at((o.x||540)+Math.sin(t*90)*j,y+Math.cos(t*77)*j,z*fit*(1+.05*(t-a)),o.r||0,()=>{g.globalAlpha=al;const w=w0+110;if(F){sh(20);g.fillStyle=F==='rouge'?VIF:'#050506';g.fillRect(-w/2,-px*.72,w,px*1.14);sh(0);g.lineWidth=7;g.strokeStyle=F==='rouge'?NIGHT:(o.c||SK2);g.strokeRect(-w/2+16,-px*.72+16,w-32,px*1.14-32)}T(s,ls/2,px*.16,px,'Elite',o.c||(F==='rouge'?NIGHT:SK2),'center',ls);g.globalAlpha=1})}
+function mega(s,t,a,b,y,px,o={}){if(t<a||t>b)return;const[z,al]=slam(t,a,.14,o.z||3),j=Math.exp(-(t-a)*9)*16,F=o.fond??'noir',ls=o.ls||0,w0=tw(s,px,'Elite',ls),fit=Math.min(1,F?BORD/(w0+110):BORD/w0);at((o.x||540)+Math.sin(t*90)*j,y+Math.cos(t*77)*j,z*fit*(1+.05*(t-a)),o.r||0,()=>{g.globalAlpha=al;const w=w0+110;if(F){sh(20);g.fillStyle=F==='rouge'?VIF:'#050506';g.fillRect(-w/2,-px*.72,w,px*1.14);sh(0);g.lineWidth=7;g.strokeStyle=F==='rouge'?NIGHT:(o.c||SK2);g.strokeRect(-w/2+16,-px*.72+16,w-32,px*1.14-32)}T(s,ls/2,px*.16,px,'Elite',o.c||(F==='rouge'?NIGHT:SK2),'center',ls);g.globalAlpha=1})}
 function compte(lab,v,a,t,y=214){const pop=1+.5*Math.exp(-(t-a)*9),s=lab+'  '+v;at(540,y,pop,Math.sin(t*70)*.03*Math.exp(-(t-a)*8),()=>{const w=tw(s,58,'Elite')+70;g.fillStyle='rgba(5,5,6,.9)';g.fillRect(-w/2,-50,w,92);const l=tw(lab+'  ',58,'Elite');T(lab,-w/2+35,18,58,'Elite',SK2,'left');T(v,-w/2+35+l,18,58,'Elite',VIF,'left')})}
 // cœur : accélère de b0 à b1 battements par minute ; se tait pendant les coupes
 const phase=t=>{const a=COEUR.b0/60,b=COEUR.b1/60;return a*t+(b-a)*t*t/(2*END)},muet=t=>COEUR.coupes.some(([a,b])=>t>=a&&t<b);
@@ -25,7 +27,7 @@ function regrouper(montage){const mettre=(L,N)=>{L.length=0;L.push(...N)},S=[...
 let bc,bq;const copie=()=>{if(!bc){bc=document.createElement('canvas');bc.width=W/2;bc.height=H/2;bq=bc.getContext('2d')}bq.drawImage(cv,0,0,W/2,H/2);return bc};
 let pc,pq,pk=null;
 const dessine=t=>{let sx=0,sy=0,sr=0;for(const[a,p]of HIT)if(t>=a&&t<a+.5){const d=Math.exp(-(t-a)*9)*p;sx+=Math.sin((t-a)*92)*d;sy+=Math.cos((t-a)*78)*d;sr+=Math.sin((t-a)*64)*d*.0009}
- const c=muet(t)?.2:1,hx=(Math.sin(t*2.3)*7+Math.sin(t*5.1)*3)*c,hy=(Math.cos(t*1.9)*8+Math.sin(t*4.3)*3)*c,z=1.035+hb(t)*.016+pouls(t)*.030;
+ const c=muet(t)?.2:1,hx=(Math.sin(t*2.3)*7+Math.sin(t*5.1)*3)*c,hy=(Math.cos(t*1.9)*8+Math.sin(t*4.3)*3)*c,z=LARGE+hb(t)*.016+pouls(t)*.030;
  g.setTransform(1,0,0,1,0,0);sh(0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#050506';g.fillRect(0,0,W,H);
  g.save();g.translate(540+sx+hx,860+sy+hy);g.rotate(sr+Math.sin(t*1.3)*.004*c);g.scale(z,z);g.translate(-540,-860);let f=SC[0][1];for(const[a,q]of SC)if(t>=a)f=q;f(t);g.restore();g.globalAlpha=1;g.globalCompositeOperation='source-over';sh(0)};
 function avant(a){if(!pc){pc=document.createElement('canvas');pc.width=W;pc.height=H;pq=pc.getContext('2d')}if(pk!==a){const G=g;g=pq;dessine(a-1/60);g=G;pk=a}return pc}
@@ -43,8 +45,8 @@ function flou(t){let z=0,x=0;for(const[a,p]of HIT)if(t>=a&&t<a+.22)z=Math.max(z,
 function pression(t){const b=hb(t),k=t/END,r=lerp(1240,930,k)-b*80*(.5+k),q=g.createRadialGradient(540,820,r*.38,540,860,r);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,`rgba(0,0,0,${.5+k*.14})`);g.fillStyle=q;g.fillRect(0,0,W,H);
  // le bord de l'image rougit à chaque battement
  const v=g.createRadialGradient(540,860,620,540,860,1180);v.addColorStop(0,'rgba(190,0,10,0)');v.addColorStop(1,`rgba(190,0,10,${Math.min(.75,b*(.28+.34*k))})`);g.fillStyle=v;g.fillRect(0,0,W,H)}
-function sousTitres(t){for(const c of CAPS){if(t<c.a||t>=c.b)continue;const px=84,sp=24,ln=[[]];let w=0;for(const q of c.ws){q.W=tw(q.w,px,'Elite');if(w+q.W>820&&ln[ln.length-1].length){ln.push([]);w=0}ln[ln.length-1].push(q);w+=q.W+sp}
- ln.forEach((l,j)=>{const L=l.reduce((a,q)=>a+q.W+sp,-sp),y=1545+(j-(ln.length-1)/2)*114,k=clamp((t-l[0].t+.05)/.09);if(k<=0)return;at(540,y,lerp(1.35,1,E.out(k)),(rnd(l[0].t)-.5)*.035,()=>{g.globalAlpha=k;g.fillStyle='#050506';g.fillRect(-L/2-34,-56,L+68,108);let x=-L/2;for(const q of l){const d=t-q.t+.03,a=clamp(d/.06);if(a>0){const s=q.k?1+.14*Math.exp(-d*13):1,m=q.k?7*Math.exp(-d*7):0;g.globalAlpha=a;at(x+q.W/2+Math.sin(t*88)*m,26+Math.cos(t*79)*m,s,0,()=>T(q.w,0,0,px,'Elite',q.k?VIF:SK2))}x+=q.W+sp}g.globalAlpha=1})})}}
+function sousTitres(t){for(const c of CAPS){if(t<c.a||t>=c.b)continue;const px=84,sp=24,ln=[[]];let w=0;for(const q of c.ws){q.W=tw(q.w,px,'Elite');if(w+q.W>BORD-68&&ln[ln.length-1].length){ln.push([]);w=0}ln[ln.length-1].push(q);w+=q.W+sp}
+ ln.forEach((l,j)=>{const L=l.reduce((a,q)=>a+q.W+sp,-sp),y=1490+(j-(ln.length-1)/2)*114,k=clamp((t-l[0].t+.05)/.09);if(k<=0)return;at(540,y,lerp(1.35,1,E.out(k)),(rnd(l[0].t)-.5)*.035,()=>{g.globalAlpha=k;g.fillStyle='#050506';g.fillRect(-L/2-34,-56,L+68,108);let x=-L/2;for(const q of l){const d=t-q.t+.03,a=clamp(d/.06);if(a>0){const s=q.k?1+.14*Math.exp(-d*13):1,m=q.k?7*Math.exp(-d*7):0;g.globalAlpha=a;at(x+q.W/2+Math.sin(t*88)*m,26+Math.cos(t*79)*m,s,0,()=>T(q.w,0,0,px,'Elite',q.k?VIF:SK2))}x+=q.W+sp}g.globalAlpha=1})})}}
 function frame(t){dessine(t);ouvre(t);flou(t);
  for(const[a,d]of RG)if(t>=a&&t<a+d)teinte(1-.6*seg(t,a+d*.5,a+d,Li)); // éclat rouge
  for(const a of NG)if(t>=a&&t<a+.05){g.globalCompositeOperation='difference';g.fillStyle='#fff';g.fillRect(0,0,W,H);g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over'}

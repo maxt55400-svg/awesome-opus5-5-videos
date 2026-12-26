@@ -10,7 +10,7 @@ for i,p in enumerate(G):
   for tok in p.split():
     k='*' in tok;tok=tok.replace('*','')
     if tok in('«',):pre='« ';continue
-    if tok in('»',':','!'):ws[-1]['w']+=' '+tok;continue
+    if tok in('»',':','!','?'):ws[-1]['w']+=' '+tok;continue
     ws.append({"w":(pre if (pre:=locals().get('pre','')) else '')+tok,"k":k});pre=''
   C.append(ws)
 F=[w for c in C for w in c]

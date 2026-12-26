@@ -6,7 +6,8 @@ const grad=(a,b,c,d,s)=>{const q=g.createLinearGradient(a,b,c,d);s.forEach(([o,k
 const glow=(x,y,r,a=.8)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(250,248,240,${a})`);q.addColorStop(.25,`rgba(250,248,240,${a*.4})`);q.addColorStop(1,'rgba(250,248,240,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)};
 const clip=(f0,f)=>{g.save();g.beginPath();f0();g.clip();f();g.restore()};
 const fillAll=c=>{g.fillStyle=c;g.fillRect(-200,-200,W+400,H+400)};
-const zoom=(z,x,y,f,r=0)=>{g.save();g.translate(x,y);g.rotate(r);g.scale(z,z);g.translate(-x,-y);f();g.restore()};
+const zoom=(z,x,y,f,r=0)=>{if(z>1)z=Math.pow(z,.6); // gros plans adoucis
+ g.save();g.translate(x,y);g.rotate(r);g.scale(z,z);g.translate(-x,-y);f();g.restore()};
 // ombre portée géante : la scène f est dessinée en petit, noircie, puis agrandie
 let sc,sq;
 function shadow(f,a=.8){if(!sc){sc=document.createElement('canvas');sc.width=W*.25;sc.height=H*.25;sq=sc.getContext('2d')}const G=g;g=sq;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,W,H);g.save();g.scale(.25,.25);f();g.restore();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-in';sh(0);g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g=G;const o=g.globalAlpha;g.globalAlpha=o*a;g.imageSmoothingQuality='high';g.drawImage(sc,0,0,W,H);g.globalAlpha=o}

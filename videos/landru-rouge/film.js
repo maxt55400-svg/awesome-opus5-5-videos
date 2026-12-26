@@ -72,7 +72,7 @@ const P=[
 [X.carnet,t=>plan(t,X.carnet,X.tout,[1.7,420,640,.06],[1.4,560,680,-.01],()=>s11(F(t,X.carnet,X.tout,35.95,36.9)),E.out)],
 [X.tout,t=>plan(t,X.tout,X.les,[1.7,330,560,-.04],[1.55,320,820,.02],()=>s11(F(t,X.tout,X.les,37.7,38.9)))],
 [X.les,noms],
-[X.bil+.1,t=>plan(t,X.bil+.1,X.onze,[1.3,540,1160,.03],[1.75,560,1180,-.02],()=>s11(F(t,X.bil+.1,X.train+.2,39.55,40.4)))],
+[X.bil+.1,t=>plan(t,X.bil+.1,X.onze,[1.0,540,1000,.02],[1.12,540,1040,-.01],()=>s11(F(t,X.bil+.1,X.train+.2,39.55,40.4)))],
 [X.onze,t=>plan(t,X.onze,X.auc,[1.35,540,1100,0],[1.05,540,900,0],()=>s12(F(t,X.onze,X.vic+.25,41.0,41.8)),E.out)],
 [X.auc,t=>plan(t,X.auc,X.auc2,[1.05,540,900,0],[1.3,540,1050,0],()=>s12(F(t,X.auc+.05,X.auc2-.15,42.3,43.45)))],
 [X.auc2,t=>{const k=seg(t,X.auc2,X.en,Li);vue(1.05+.28*k,540,760,.02*k,()=>regard(t,4.6,{h:36}))}],

@@ -23,5 +23,6 @@ Les scripts Node demandent `NODE_PATH=$(npm root -g)` pour trouver Playwright.
 - **Voix** : Kevan (ElevenLabs, Eleven v4), nerveuse, jamais chuchotée. Indications `[dramatic]` et `[intense]` seulement, pas de `[whispers]` ni de `[mysterious]`, peu de points de suspension. Le tempo est réglé par `serre.py`. Les textes sont dans `audio/voix_a_generer.txt` de chaque film.
 - **Rythme** : pas de plans très courts à la chaîne, on doit pouvoir suivre. C'est la seule chose à ralentir : les effets, impacts, secousses et flashs restent forts.
 - **Scènes muettes** : une scène ne dure que s'il y a du dialogue. Sans voix, rester autour d'une seconde au plus (`python3 blancs.py ../film` liste les blancs).
+- **Cadre TikTok** : sur les téléphones allongés, TikTok coupe environ 100 px de chaque côté. Plans larges (`LARGE`, `SERRE` dans `choc.js`), sujets et textes entre x = 100 et x = 980, sous-titres vers y = 1490.
 - **Musique** : morceaux de `../musiques`, nettement sous la voix (`finir(musique=.037)`). Le montage suit leurs temps forts.
 - **Couleur** : noir et rouge, jamais de jaune, ni grain ni rayures.

@@ -28,8 +28,8 @@ for i in range(len(G)):
     if sh[i] is None:sh[i]=sh[i-1] if i else 0
     if i and G[i][0]+sh[i]<G[i-1][1]+sh[i-1]+.01:print(f"  chevauchement {G[i-1][1]+sh[i-1]-G[i][0]-sh[i]:.2f} s avant le segment à {G[i][0]+sh[i]:.2f}")
 DUR=C["duree"];out=np.zeros(int(DUR*SR)+SR)
-for (a,b),d in zip(G,sh):
-    p=max(0,a-.05);x=v[int(p*SR):int((b+.09)*SR)].copy();n=int(.02*SR);x[:n]*=np.linspace(0,1,n);x[-3*n:]*=np.linspace(1,0,3*n);i=int((p+d)*SR);x=x[max(0,-i):];i=max(0,i);out[i:i+len(x)]+=x
+for i,((a,b),d) in enumerate(zip(G,sh)):  # marges : jamais au-delà du milieu de l'écart avec la phrase voisine, sinon on entend un bout de celle-ci
+    p=max(0,a-.05,(a+G[i-1][1])/2 if i else 0);f=min(b+.09,(b+G[i+1][0])/2 if i+1<len(G) else 1e9);x=v[int(p*SR):int(f*SR)].copy();n=int(.02*SR);x[:n]*=np.linspace(0,1,n);q=3*n if f-b>.03 else n//2;x[-q:]*=np.linspace(1,0,q);i=int((p+d)*SR);x=x[max(0,-i):];i=max(0,i);out[i:i+len(x)]+=x
 wavfile.write(f"{H}/voice.wav",SR,(np.clip(out[:int(DUR*SR)],-1,1)*32767).astype(np.int16))
 for q in F:i=seg(q["t"]);q["_"]=G[i][1]+sh[i];q["t"]=round(q["t"]+sh[i],3)
 for c,nx in zip(CAPS,CAPS[1:]+[None]):c["a"]=round(c["ws"][0]["t"]-.04,3);c["b"]=round(min((nx["ws"][0]["t"]-.04) if nx else DUR,c["ws"][-1]["_"]+.35),3)

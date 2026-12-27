@@ -35,6 +35,11 @@ Source : article « Bête du Gévaudan » de Wikipédia en français, consulté 
 - La dépouille, putréfiée, n'a pas été conservée. Elle a probablement été enterrée à Paris.
 - « Elle ignore les moutons » résume le constat que ses attaques visaient les humains. « Un seul coup de feu » suit le récit traditionnel.
 
+Pour la version longue (`audio/voix_61s.txt`), même page relue en partie le 27 décembre 2026, à travers un résumé automatique :
+- 12 janvier 1765 : la Bête attaque sept enfants et en saisit un par le bras. Jacques Portefaix entraîne les autres, ils frappent aux yeux, elle lâche prise.
+- 4 février 1765 : Louis XV promet 6 000 livres. Les chasses de l'hiver échouent.
+- 11 août 1765 : Marie-Jeanne Vallet, accompagnée, plante sa lance dans le poitrail de la Bête, qui tombe dans la rivière puis disparaît dans le bois.
+
 ## Crédits
 - Voix : « Kevan - Voix Storytelling Cinématique / Documentaire » (ElevenLabs, modèle v4), `audio/voix_kevan.mp3`. Voix nerveuse, sans chuchotement. Silences resserrés et tempo +4 % par `../moteur/serre.py`.
 - Musique : « La meute », fournie par l'auteur de la chaîne. À copier depuis `../musiques/la-meute.mp3` vers `audio/`.

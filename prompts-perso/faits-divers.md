@@ -1,13 +1,13 @@
 # Prompt sur mesure : faits divers
 
-Vidéo verticale de 30 secondes, en français. Premier épisode : le vol de la Joconde (1911).
+Vidéo verticale de 61 secondes minimum, en français. Premier épisode : le vol de la Joconde (1911).
 
 Pour un nouvel épisode, changez les blocs AFFAIRE, OBJET FIL ROUGE, FAITS et STORYBOARD, ainsi que la liste des bruitages. Le reste définit le style de la série et ne bouge pas.
 
 ## Prompt
 
 ```text
-Tu es motion designer, monteur et développeur créatif. Crée de bout en bout une vidéo verticale de 30 secondes qui raconte un fait divers réel, entièrement animée par du code. Travaille en autonomie : ne me pose pas de questions, tranche toi-même et résume tes choix à la fin.
+Tu es motion designer, monteur et développeur créatif. Crée de bout en bout une vidéo verticale de 61 secondes minimum qui raconte un fait divers réel, entièrement animée par du code. Travaille en autonomie : ne me pose pas de questions, tranche toi-même et résume tes choix à la fin.
 
 AFFAIRE
 Le vol de la Joconde au Louvre, en août 1911.
@@ -39,21 +39,27 @@ STYLE DE LA SÉRIE
 - Interdits : néons, halos, fumée générique, faux effets VHS, pluie de particules, images d'archives inventées, mouvement linéaire.
 
 STORYBOARD (120 BPM : un temps toutes les 0,5 s, les changements de décor tombent sur un temps)
-0-2 s    Mur du Louvre, le tableau en gros plan, version papier découpé. Une main en silhouette entre dans le cadre.
+0-3 s    Mur du Louvre, le tableau en gros plan, version papier découpé. Une main en silhouette entre dans le cadre.
          Voix : « Ce tableau va disparaître. »
-2-6 s    Le tableau se décroche et glisse sous une blouse. La silhouette s'éloigne dans un couloir. Date à l'écran : 21 AOÛT 1911.
-         Voix : « Août 1911. Un ancien ouvrier du Louvre emporte la Joconde. »
-6-10 s   Le jaune ne dessine plus qu'un contour vide au mur. Un peintre et son chevalet s'arrêtent net devant.
-         Voix : « Le vol n'est découvert que le lendemain, par un peintre. »
-10-14 s  Le contour devient l'embrasure d'une porte. Un policier prend des notes, puis repart. Tampon rouge : ALIBI ACCEPTÉ.
-         Voix : « La police interroge le voleur chez lui. Elle croit à son alibi. »
-14-20 s  La porte bascule et devient le couvercle d'une malle. Par la fente, un mince rectangle jaune. Un calendrier défile de 1911 à 1913.
-         Voix : « Pendant plus de deux ans, le chef-d'œuvre dort à Paris, caché dans une malle. »
-20-24 s  La malle devient un wagon qui suit un fil rouge de Paris à Florence. À l'arrivée, le fil se resserre en menottes.
-         Voix : « En 1913, il tente de le vendre à Florence. Il est arrêté. »
-24-28 s  Le tableau jaillit à la une d'un journal, qui se replie en mur du Louvre. Une foule de silhouettes se presse devant.
-         Voix : « La Joconde rentre au Louvre, plus célèbre que jamais. »
-28-30 s  Travelling avant dans la foule jusqu'au gros plan du début. La dernière image rejoint la première, pour une boucle parfaite.
+3-9 s    Le tableau se décroche et glisse sous une blouse. Date à l'écran : 21 AOÛT 1911.
+         Voix : « 21 août 1911. Vincenzo Peruggia, ancien ouvrier du Louvre, vole la Joconde. »
+9-13 s   La silhouette s'éloigne dans un long couloir, un coin jaune dépasse de la blouse. Les lumières s'éteignent une à une.
+         Voix : « Ce jour-là, personne ne découvre le vol. »
+13-21 s  Le jaune ne dessine plus qu'un contour vide au mur. Un peintre installe son chevalet, lève les yeux et s'arrête net.
+         Voix : « Le lendemain, le peintre Louis Béroud vient travailler devant le tableau. Mais au mur, il n'y a plus rien. »
+21-28 s  Le contour devient l'embrasure d'une porte. Un policier frappe, entre et prend des notes.
+         Voix : « La police finit par interroger Peruggia, chez lui, à Paris. Il donne un alibi. »
+28-33 s  Tampon rouge : ALIBI ACCEPTÉ. Le policier repart, la porte se referme sur un filet jaune.
+         Voix : « Elle le croit. Le voleur était devant elle. »
+33-43 s  La porte bascule et devient le couvercle d'une malle. Par la fente, un mince rectangle jaune. Un calendrier défile de 1911 à 1913.
+         Voix : « La Joconde est cachée à Paris, dans son logement, au fond d'une malle. 1911. 1912. 1913. Le tableau reste introuvable. »
+43-51 s  La malle devient un wagon qui suit un fil rouge de Paris à Florence. Une silhouette de marchand soulève le couvercle.
+         Voix : « Fin 1913, il propose le tableau à un marchand d'art de Florence. Le marchand fait prévenir les autorités. »
+51-54 s  Le fil rouge se resserre en menottes autour du rectangle jaune.
+         Voix : « Peruggia est arrêté. »
+54-60 s  Le tableau jaillit à la une d'un journal, qui se replie en mur du Louvre. Une foule de silhouettes se presse devant.
+         Voix : « 4 janvier 1914 : la Joconde revient au Louvre. Et la police avait cru son voleur. »
+60-62 s  Travelling avant dans la foule jusqu'au gros plan du début. La dernière image rejoint la première, pour une boucle parfaite.
          Pas de voix.
 
 MOUVEMENT
@@ -74,7 +80,7 @@ SON
 - La musique baisse sous la voix. Niveau final : environ -14 LUFS, crêtes sous -1 dBTP.
 
 TECHNIQUE
-- 1080 x 1920, 60 images par seconde, 30 secondes exactement.
+- 1080 x 1920, 60 images par seconde, 61 secondes minimum (62 avec ce storyboard). Si la voix est trop courte, ajoute du récit tiré des FAITS, jamais des plans muets.
 - Page HTML (Canvas ou SVG), rendue image par image puis assemblée avec ffmpeg.
 - Chaque image dépend uniquement du temps de la vidéo : ni minuteur, ni hasard sans graine fixe.
 - Rends d'abord un extrait de 3 secondes pour valider la chaîne complète.

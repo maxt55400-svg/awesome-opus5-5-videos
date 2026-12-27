@@ -16,4 +16,5 @@ Aucun corps : les 46 victimes du pont sont 46 bougies, et deux s'éteignent pour
 - La même nuit, à environ 150 km, Newell Partridge voit deux lueurs ; son chien Bandit disparaît (mêmes sources, [All That's Interesting](https://allthatsinteresting.com/mothman)).
 - Une centaine de témoignages en treize mois : estimation courante, jugée peu fiable par des folkloristes.
 - 15 décembre 1967 : le Silver Bridge s'effondre à l'heure de pointe, 46 morts, deux corps jamais retrouvés ; cause : une fissure de 2,5 mm dans une pièce d'acier ([Wikipedia](https://en.wikipedia.org/wiki/Silver_Bridge), [NTSB](https://www.ntsb.gov/investigations/pages/80267.aspx)). Aucun lien établi avec la créature.
+- Après l'effondrement, des témoins ont affirmé l'avoir vue sur le pont, la veille ou l'après-midi même (Legends of America, Wikipedia). À l'image : « selon des témoins ».
 - Explications avancées : hibou ou chouette, grue du Canada ([Audubon](https://www.audubon.org/magazine/mothman-west-virginia-owl)).

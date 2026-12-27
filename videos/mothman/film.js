@@ -34,9 +34,9 @@ const P=[
 [X.pen,t=>{o_vol=X.peur-.05;plan(t,X.pen,X.qui,[1,540,820,.01],[1.15,540,820,-.01],()=>fenetre(t,seg(t,X.pen+.1,X.peur+.35,Li)))}],
 [X.qui,t=>plan(t,X.qui,X.noe,[1,540,800,0],[1.12,540,820,0],()=>calendrier(t,X.qui+.05))],
 [X.noe,t=>plan(t,X.noe,X.gra,[1.12,540,760,.01],[1,540,840,0],()=>noel(t),E.out)],
-[X.gra,t=>plan(t,X.gra,X.cra,[1.3,420,1000,-.01],[1,540,860,0],()=>pont(t,0,{guirl:1}),E.out)],
+[X.gra,t=>plan(t,X.gra,X.cra,[1.75,800,600,.02],[1,540,860,0],()=>pont(t,0,{guirl:1,bete:0}),E.io)],
 [X.cra,t=>plan(t,X.cra,X.sef,[1,540,860,0],[1.35,600,960,.02],()=>maillon(t,seg(t,X.craq-.05,X.sef,E.in)),E.in)],
-[X.sef,t=>plan(t,X.sef,X.voi,[1,540,860,.0],[1.10,540,960,-.03],()=>pont(t,.02+.72*seg(t,X.eff-.12,X.voi+.35,Li)))],
+[X.sef,t=>plan(t,X.sef,X.voi,[1,540,860,.0],[1.10,540,960,-.03],()=>pont(t,.02+.72*seg(t,X.eff-.12,X.voi+.35,Li),{bete:seg(t,X.eff-.10,X.eff+.55,S)}))],
 [X.voi,t=>{plan(t,X.voi,X.qua,[1,540,800,.02],[1.12,540,860,-.02],()=>dessous(t,X.voi));eteint(seg(t,X.qua-.16,X.qua-.02,Li))}],
 [X.qua,t=>plan(t,X.qua,X.cor,[1.14,540,900,0],[1,540,880,0],()=>veillee(t,i=>seg(t,X.qua+i*.016,X.qua+i*.016+.14,E.out)),E.out)],
 [X.cor,t=>plan(t,X.cor,X.cau,[1.25,540,900,0],[1.7,540,940,0],()=>veillee(t,()=>1,1-seg(t,X.jam2,X.jam2+.18,Li)))],
@@ -67,6 +67,7 @@ function dessus(t){
  if(t>=X.temo&&t<X.pen)mega(t<X.dix?'2':t<X.cent?'10':'100',t,t<X.dix?X.temo:t<X.cent?X.dix:X.cent,X.pen,1200,300,{c:VIF,r:t<X.cent?.03:-.04});
  mega('13 MOIS',t,X.tre,X.qui,250,200,{c:VIF,r:-.03});
  mega('J-10',t,X.noel,X.gra,330,260,{fond:'rouge',r:-.04});
+ mega('VUE SUR LE PONT',t,X.bon-.25,X.cra,1225,160,{fond:'rouge',r:-.03});mega('SELON DES TÉMOINS',t,X.bon+.05,X.cra,1352,80,{r:-.03});
  mega('46',t,X.mor,X.cor,360,340,{c:VIF,r:-.03});
  mega('2,5 MM',t,X.mil,X.mai,360,250,{fond:'rouge',r:-.04});
  mega('DISPARUE',t,X.dis,X.hib,330,200,{r:-.03});

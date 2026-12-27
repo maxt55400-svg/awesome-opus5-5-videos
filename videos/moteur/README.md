@@ -26,3 +26,4 @@ Les scripts Node demandent `NODE_PATH=$(npm root -g)` pour trouver Playwright.
 - **Cadre TikTok** : sur les téléphones allongés, TikTok coupe environ 100 px de chaque côté. Plans larges (`LARGE`, `SERRE` dans `choc.js`), sujets et textes entre x = 100 et x = 980, sous-titres vers y = 1490.
 - **Musique** : morceaux de `../musiques`, nettement sous la voix (`finir(musique=.037)`). Le montage suit leurs temps forts.
 - **Couleur** : noir et rouge, jamais de jaune, ni grain ni rayures.
+- **Durée : 61 secondes minimum.** On allonge avec du récit (190 à 210 mots), jamais avec des plans muets. Un morceau trop court se prolonge en rejouant des mesures entières dans `coupes`.

@@ -1,6 +1,6 @@
 """python3 audio/mix.py : bruitages de « Ne traverse pas le pont » calés sur le montage, musique « Signature horreur », voix -> mix.wav"""
 import os,sys;sys.argv=[sys.argv[0],os.path.dirname(os.path.dirname(os.path.abspath(__file__)))];exec(open(sys.argv[1]+"/../moteur/sons.py").read())
-automate()
+CHOC=66.087;automate()
 vent=lambda d,a=120,b=900:flt(noise(d),[a,b],'band')*np.sin(np.pi*T(d)/d)
 def moteur(d,f0,f1):t=T(d);f=np.linspace(f0,f1,len(t));w=2*np.pi*np.cumsum(f)/SR;return env(flt(np.tanh(sum(np.sin(w*h)/h for h in range(1,9))*1.3),[50,900],'band')+.25*flt(noise(d),[100,1200],'band'),.08,.12)
 def ailes(d=.34):t=T(d);return env(flt(noise(d),[70,650],'band')*np.sin(np.pi*t/d)**2*1.4+thump(60,d,.6)*.6,.01,.05)
@@ -44,5 +44,5 @@ for i in range(2):t=T(.42);F(M('hibou')+i*.45,env(np.sin(2*np.pi*(330-22*i)*t+.4
 F(M('avertissement'),growl(1.2,40),.9);F(M('avertissement'),ailes(.6),1.4)
 for i in range(6):F(M('alors')+i*.36,step(),.9,(-1)**i*.25)
 F(M('rouges',1),riser(.35),.4);F(M('fixent'),breath(.9),.8);F(M('pas'),thump(48,.7,1),1.5)
-F(71.30-.85,riser(.83),1.1);F(71.30-.5,cri(.6),.7);F(71.30,boom(2.4,.7,30),1.7);F(71.30,ailes(.5),1.6)
+F(CHOC-.85,riser(.83),1.1);F(CHOC-.5,cri(.6),.7);F(CHOC,boom(2.4,.7,30),1.7);F(CHOC,ailes(.5),1.6)
 finir()

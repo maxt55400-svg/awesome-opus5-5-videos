@@ -1,13 +1,15 @@
 # Ne traverse pas le pont : la créature de Point Pleasant
 
-Vidéo verticale en film noir, noir et rouge, calée sur « Signature horreur ». 72 s, 37 plans.
+Vidéo verticale en film noir, noir et rouge, calée sur « Signature horreur ». 66,6 s, 37 plans.
 
-« Mothman » (27,8 s), « cent » (40 s), « s'effondre » (50,4 s) et l'attaque finale (71,3 s) tombent sur les plus gros coups du morceau, prolongé en rejouant des mesures entières.
+« Mothman » (24,3 s), « s'effondre » (45,2 s) et l'attaque finale (66,1 s) tombent sur les plus gros coups du morceau, prolongé en rejouant des mesures entières.
 
-**Voix provisoire** (synthèse locale) : la voix définitive est à générer avec `audio/voix_a_generer.txt` (Kevan, ElevenLabs v4). Musique à copier depuis `../musiques/signature-horreur.mp3` vers `audio/`.
+Voix : Kevan (ElevenLabs, v4), `audio/voix_kevan.mp3`, texte dans `audio/voix_a_generer.txt`. Musique à copier depuis `../musiques/signature-horreur.mp3` vers `audio/`.
 
 ## Parti pris
 Aucun corps : les 46 victimes du pont sont 46 bougies, et deux s'éteignent pour les disparus. La créature est présentée comme un témoignage, jamais comme un fait établi. Le journal est une illustration, pas la une d'époque.
+
+`details.js` ajoute la matière (poils, veines des ailes, écorce, briques, chromes, plumes) par-dessus les silhouettes de `scenes.js`.
 
 ## Faits et sources
 - 15 novembre 1966 : deux couples disent avoir vu près d'une ancienne usine de munitions un être ailé de deux mètres aux yeux rouges, qui aurait suivi leur voiture à 160 km/h en criant ([Wikipedia](https://en.wikipedia.org/wiki/Mothman), [Legends of America](https://www.legendsofamerica.com/west-virginia-mothman/)).

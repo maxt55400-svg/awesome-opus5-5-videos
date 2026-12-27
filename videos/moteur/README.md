@@ -27,3 +27,4 @@ Les scripts Node demandent `NODE_PATH=$(npm root -g)` pour trouver Playwright.
 - **Musique** : morceaux de `../musiques`, nettement sous la voix (`finir(musique=.037)`). Le montage suit leurs temps forts.
 - **Couleur** : noir et rouge, jamais de jaune, ni grain ni rayures.
 - **Durée : 61 secondes minimum.** On allonge avec du récit (190 à 210 mots), jamais avec des plans muets. Un morceau trop court se prolonge en rejouant des mesures entières dans `coupes`.
+- **Détail** : décors et personnages un peu détaillés, pas de silhouettes totalement plates. Fonctions prêtes à reprendre dans `../mothman/details.js`.

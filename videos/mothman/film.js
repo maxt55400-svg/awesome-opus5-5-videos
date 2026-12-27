@@ -5,7 +5,7 @@ const X={yeux:M('yeux')-.12,rou:M('rouges'),noir:M('noir'),et:M('et')-.1,reg:M('
  tem:M('puis')-.1,temo:M('temoin'),dix:M('dix'),cent:M('cent'),pen:M('pendant')-.05,tre:M('treize'),peur:M('peur'),qui:M('15')-.1,dec:M('decembre'),noe:M('dix',1)-.1,noel:M('noel'),gra:M('le',5)-.1,bon:M('bonde'),cra:M('un',3)-.1,craq:M('craquement'),
  sef:M('et',2)-.12,eff:M('seffondre'),voi:M('les',1)-.1,plo:M('plongent'),gla:M('glacee'),qua:M('quarantesix')-.05,mor:M('morts'),cor:M('deux',5)-.1,jam2:M('jamais',1),cau:M('la',7)-.1,cause:M('cause'),fis:M('fissure'),mil:M('millimetres'),demi:M('demi'),
  mai:M('mais')-.1,dis:M('disparait'),hib:M('un',4)-.1,hibo:M('hibou'),ave:M('un',5)-.1,aver:M('avertissement'),alo:M('alors')-.1,yeu2:M('yeux',1),rou2:M('rouges',1),fix:M('fixent')-.12,ne:M('ne',2)-.08,pas:M('pas'),pont:M('pont',2)};
-const FIN=X.pont+.28,CHOC=71.30>FIN+.2?71.30:END-.6;
+const FIN=X.pont+.28,CHOC=66.087;
 const eteint=k=>{if(k>0)voile(k,'3,3,4')},sursaut=(t,a,q=10)=>t>=a?Math.exp(-(t-a)*q):0;
 const cligne=t=>t>X.noir+.25&&t<X.noir+.40?.08:1;
 // ---------- plans

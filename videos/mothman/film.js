@@ -31,7 +31,7 @@ const P=[
 [X.fon,t=>plan(t,X.fon,X.son,[1,540,940,0],[1.3,700,980,.01],()=>{const k=seg(t,X.fon+.1,X.son,Li);champ(t,{e:1,chien:()=>chien(t,lerp(340,800,k),lerp(1400,1110,k),lerp(1.3,.34,k),1)});eteint(.8*seg(t,X.son-.2,X.son,Li))},E.in)],
 [X.son,t=>{plan(t,X.son,X.tem,[1.18,540,900,.02],[1,540,900,-.01],()=>collier(t),E.out);eteint(.7*seg(t,X.jam+.3,X.jam+.6,Li))}],
 [X.tem,t=>plan(t,X.tem,X.pen,[1.2,540,820,0],[1,540,820,0],()=>essaim(t,t<X.temo?1:t<X.dix?3:t<X.cent?10:lerp(24,100,seg(t,X.cent,X.cent+.45,Li))))],
-[X.pen,t=>{o_vol=X.peur-.05;plan(t,X.pen,X.qui,[1,540,820,.01],[1.15,540,820,-.01],()=>fenetre(t,seg(t,X.pen+.1,X.peur+.35,Li)))}],
+[X.pen,t=>{o_vol=X.peur-.05;plan(t,X.pen,X.qui,[1,540,820,.01],[1.15,540,820,-.01],()=>fenetre(t,seg(t,X.pen+.05,X.peur+.02,Li)))}],
 [X.qui,t=>plan(t,X.qui,X.noe,[1,540,800,0],[1.12,540,820,0],()=>calendrier(t,X.qui+.05))],
 [X.noe,t=>plan(t,X.noe,X.gra,[1.12,540,760,.01],[1,540,840,0],()=>noel(t),E.out)],
 [X.gra,t=>plan(t,X.gra,X.jourla,[1.3,420,1000,-.01],[1,540,860,0],()=>pont(t,0,{guirl:1,bete:0}),E.out)],
